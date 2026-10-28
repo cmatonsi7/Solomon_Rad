@@ -1,6 +1,7 @@
-import { MapPin } from 'lucide-react';
 import { Hero } from '@/components/Hero';
 import { Section, SectionHeading } from '@/components/Section';
+import { Card } from '@/components/ui/Card';
+import { IconChip } from '@/components/ui/IconChip';
 import { Placeholder } from '@/components/Placeholder';
 import { CTASection } from '@/components/CTASection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -15,13 +16,13 @@ export default function Where() {
       <Section>
         <SectionHeading eyebrow="Our offices" title={bases.h2} lead={bases.intro} />
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {bases.items.map((i) => <article key={i.h} className="reveal border border-line p-8"><MapPin className="text-brand" aria-hidden="true" /><h3 className="mt-4 text-h3 font-semibold">{i.h}</h3><p className="mt-2 text-steel">{i.p}</p></article>)}
+          {bases.items.map((i) => <Card as="article" key={i.h} className="reveal p-8"><IconChip name="MapPin" size="lg" /><h3 className="mt-5 text-h3 font-semibold">{i.h}</h3><p className="mt-2 text-steel">{i.p}</p></Card>)}
         </div>
         <Placeholder title="office addresses and phone numbers" className="mt-6" />
       </Section>
       <Section tone="dark">
         <SectionHeading eyebrow="Delivery regions" title={reach.h2} lead={reach.intro} />
-        <ul className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-3">{reach.items.map((i, n) => <li key={i.h} className="reveal bg-ink p-7"><span className="font-mono text-sm text-brand-light">0{n + 1}</span><h3 className="mt-3 text-h3 font-semibold">{i.h}</h3><p className="mt-2 text-white/65">{i.p}</p></li>)}</ul>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{reach.items.map((i, n) => <li key={i.h} className="reveal rounded-xl border border-white/10 bg-white/[0.03] p-7"><h3 className="mt-3 text-h3 font-semibold">{i.h}</h3><p className="mt-2 text-white/65">{i.p}</p></li>)}</ul>
       </Section>
       <CTASection title={cta.h2} text={cta.intro} />
     </>

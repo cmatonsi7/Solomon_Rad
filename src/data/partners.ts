@@ -1,3 +1,2 @@
-/** Add ONLY confirmed technology partners. Logos go in src/assets/partners/ and are imported here. */
-export interface Partner { name: string; category: string; logo: string; url?: string }
-export const partners: Partner[] = [];
+// Technology partner logos now live in data/logos.ts (approved logo pack, files in src/assets/logos/partners/).
+export { partnersLogos as partners } from './logos';

@@ -42,7 +42,7 @@ export function CompanyStory() {
       <Section>
         <ol className="mx-auto max-w-3xl border-l-2 border-brand pl-8">
           {[['2007', 'Founded in the UAE as RGS Global Security.'], ['2010', 'Expansion into Africa as RGS Africa.'], ['Today', w[1].intro.split('. ').slice(-1)[0]]].map(([y, t]) => (
-            <li key={y} className="reveal relative pb-10 last:pb-0"><span className="absolute -left-[2.6rem] top-1 h-3 w-3 bg-brand" aria-hidden="true" /><p className="font-mono text-sm text-brand">{y}</p><p className="mt-1 text-xl text-ink">{t}</p></li>
+            <li key={y} className="reveal relative pb-10 last:pb-0"><span className="absolute -left-[2.6rem] top-1 h-3 w-3 bg-brand" aria-hidden="true" /><p className="text-sm font-semibold text-brand">{y}</p><p className="mt-1 text-xl text-ink">{t}</p></li>
           ))}
         </ol>
       </Section>
@@ -99,7 +99,7 @@ export function Why() {
   return (
     <>
       <Hero title="Why Solomon Radclyffe" lead="Self-financed, vendor-independent and accountable across the full lifecycle: the case for appointing us as your systems integrator." image={IMG.fieldTeam} alt="Two maintenance workers in navy uniforms examine a tablet inside an unfinished building." trail={trail('Why Solomon Radclyffe')} primary={{ label: 'Request a Consultation', to: '/contact' }} />
-      <Section><div className="grid gap-px border border-line bg-line md:grid-cols-2">{reasons.map(([h, p], n) => <article key={h} className="reveal bg-white p-8"><span className="font-mono text-sm text-brand">0{n + 1}</span><h2 className="mt-3 text-h3 font-semibold">{h}</h2><p className="mt-3 leading-relaxed text-steel">{p}</p></article>)}</div></Section>
+      <Section><div className="grid gap-4 md:grid-cols-2">{reasons.map(([h, p], n) => <article key={h} className="reveal rounded-xl border border-line bg-white p-8"><h2 className="mt-3 text-h3 font-semibold">{h}</h2><p className="mt-3 leading-relaxed text-steel">{p}</p></article>)}</div></Section>
       <Section tone="mist"><Placeholder title="differentiators requiring evidence" /></Section>
       <CTASection title="Tell us what you are protecting" />
     </>

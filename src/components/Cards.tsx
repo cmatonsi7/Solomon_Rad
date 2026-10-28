@@ -2,15 +2,16 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Icon } from './Icon';
 import type { Solution } from '@/data/site';
+import { cardClass } from './ui/Card';
+import { IconChip } from './ui/IconChip';
 
 export function SolutionCard({ s, index, dark }: { s: Solution; index: number; dark?: boolean }) {
   return (
-    <Link to={`/solutions/${s.slug}`} className={`reveal group flex h-full flex-col border p-6 transition-colors duration-200 ${dark ? 'border-white/10 hover:border-brand-light hover:bg-white/[0.04]' : 'border-line bg-white hover:border-brand'}`}>
+    <Link to={`/solutions/${s.slug}`} className={`reveal group flex h-full flex-col p-6 ${cardClass({ tone: dark ? 'dark' : 'light', interactive: true })}`}>
       <div className="flex items-start justify-between">
-        <Icon name={s.icon} size={34} className={dark ? 'text-brand-light' : 'text-brand'} />
-        <span className={`font-mono text-xs ${dark ? 'text-white/60' : 'text-steel-light'}`}>{String(index + 1).padStart(2, '0')}</span>
+        <IconChip name={s.icon} tone={dark ? 'dark' : 'light'} size="lg" />
       </div>
-      <h3 className={`mt-8 text-h3 font-semibold ${dark ? '!text-white' : ''}`}>{s.name}</h3>
+      <h3 className={`mt-6 text-h3 font-semibold ${dark ? '!text-white' : ''}`}>{s.name}</h3>
       <p className={`mt-3 flex-1 text-[0.95rem] leading-relaxed ${dark ? 'text-white/65' : 'text-steel'}`}>{s.blurb}</p>
       <span className={`mt-6 inline-flex items-center gap-1 text-sm font-medium ${dark ? 'text-brand-light' : 'text-brand'}`}>Explore<ArrowUpRight size={16} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
     </Link>
@@ -32,10 +33,10 @@ export function FAQ({ items }: { items: { h: string; p: string }[] }) {
 }
 export function Steps({ steps }: { steps: { h: string; p: string }[] }) {
   return (
-    <ol className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {steps.map((s, i) => (
-        <li key={s.h} className="reveal bg-white p-6">
-          <span className="font-mono text-sm text-brand">{String(i + 1).padStart(2, '0')}</span>
+        <li key={s.h} className={`reveal p-6 ${cardClass()}`}>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-tint text-sm font-semibold text-brand ring-1 ring-inset ring-brand/15">{String(i + 1).padStart(2, '0')}</span>
           <h3 className="mt-3 text-h3 font-semibold">{s.h}</h3>
           <p className="mt-2 text-[0.95rem] leading-relaxed text-steel">{s.p}</p>
         </li>

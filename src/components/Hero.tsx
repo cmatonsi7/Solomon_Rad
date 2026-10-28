@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { Button } from './ui/Button';
 import { Picture } from './Picture';
 import { Breadcrumbs } from './Breadcrumbs';
 
@@ -13,8 +13,8 @@ export function Hero({ title, lead, image, alt, eyebrow, trail, primary, seconda
   const T = display ? 'text-display' : 'text-h1';
   const ctas = (primary || secondary) && (
     <div className="mt-8 flex flex-wrap gap-3">
-      {primary && <Link to={primary.to} className="btn btn-primary">{primary.label}<ArrowRight size={18} aria-hidden="true" /></Link>}
-      {secondary && <Link to={secondary.to} className="btn btn-secondary">{secondary.label}</Link>}
+      {primary && <Button to={primary.to} size="lg">{primary.label}<ArrowRight size={18} aria-hidden="true" /></Button>}
+      {secondary && <Button to={secondary.to} variant="secondary" size="lg">{secondary.label}</Button>}
     </div>
   );
   if (variant === 'full') {

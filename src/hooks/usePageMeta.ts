@@ -14,7 +14,7 @@ export function usePageMeta(title: string, description: string, path: string, no
     setMeta('meta[property="og:title"]', 'property', 'og:title', title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', description);
     setMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
-    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Solomon Radclyffe');
+    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Solomon Radclyffe Intelligent Solutions');
     setMeta('meta[property="og:url"]', 'property', 'og:url', url);
     setMeta('meta[property="og:image"]', 'property', 'og:image', SITE_URL + '/og-image.jpg');
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');

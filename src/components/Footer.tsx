@@ -10,7 +10,7 @@ export function Footer() {
       <div className="container-site grid gap-12 py-16 lg:grid-cols-[1.2fr_1.3fr_1fr_1fr]">
         <div>
           <Logo className="w-44" />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed">Intelligent security and integration across the Middle East, Africa and Eastern Europe. Turnkey design, installation and lifecycle support.</p>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed">Intelligent solutions and integration across the Middle East, Africa and Eastern Europe. Turnkey design, installation and lifecycle support.</p>
           <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-white/50">Offices</p>
           <ul className="mt-2 space-y-3 text-sm">
             <li><strong className="block font-medium text-white">United Arab Emirates</strong></li>
@@ -25,7 +25,7 @@ export function Footer() {
         <nav aria-label="Company">
           <h2 className="mb-4 text-sm font-semibold text-white">Company</h2>
           <ul className="space-y-2.5">
-            {[['Who We Are', '/who-we-are'], ['Company Story', '/who-we-are/company-story'], ['Vision', '/who-we-are/vision'], ['Leadership & Board', '/who-we-are/leadership-board'], ['Why Solomon Radclyffe', '/who-we-are/why-solomon-radclyffe']].map(([l, h]) => <li key={h}><Link className={col} to={h}>{l}</Link></li>)}
+            {[['Who We Are', '/who-we-are'], ['Company Story', '/who-we-are/company-story'], ['Vision', '/who-we-are/vision'], ['Leadership & Board', '/who-we-are/leadership-board'], ['Why Solomon Radclyffe', '/who-we-are/why-solomon-radclyffe'], ['Careers', '/careers']].map(([l, h]) => <li key={h}><Link className={col} to={h}>{l}</Link></li>)}
           </ul>
         </nav>
         <nav aria-label="Explore">
@@ -35,7 +35,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Solomon Radclyffe. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Solomon Radclyffe Intelligent Solutions. All rights reserved.</p>
           <ul className="flex gap-6"><li><Link className="hover:text-white" to="/privacy-policy">Privacy Policy</Link></li><li><Link className="hover:text-white" to="/terms-of-use">Terms of Use</Link></li></ul>
         </div>
       </div>

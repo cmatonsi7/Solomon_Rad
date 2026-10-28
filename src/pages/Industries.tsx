@@ -24,7 +24,7 @@ export default function Industries() {
             return (
               <article key={x.id} id={x.id} className="reveal grid gap-6 bg-white py-8 md:grid-cols-[4rem_1fr_1.2fr] md:gap-10">
                 <Icon name={x.icon} size={40} className="text-brand" />
-                <div><p className="font-mono text-xs text-steel-light">0{n + 1}</p><h3 className="mt-1 text-h3 font-semibold">{x.name}</h3><p className="mt-2 leading-relaxed text-steel">{x.text}</p></div>
+                <div><h3 className="mt-1 text-h3 font-semibold">{x.name}</h3><p className="mt-2 leading-relaxed text-steel">{x.text}</p></div>
                 <div><p className="text-xs font-semibold uppercase tracking-wider text-steel-light">Relevant solutions</p>
                   <ul className="mt-3 flex flex-wrap gap-2">{rel.map((s) => <li key={s.slug}><Link to={`/solutions/${s.slug}`} className="inline-block border border-line px-3 py-1.5 text-sm hover:border-brand hover:text-brand">{s.name}</Link></li>)}</ul></div>
               </article>

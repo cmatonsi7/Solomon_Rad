@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Hero } from '@/components/Hero';
 import { Section, SectionHeading } from '@/components/Section';
 import { SolutionCard, Check } from '@/components/Cards';
 import { Picture } from '@/components/Picture';
 import { Icon } from '@/components/Icon';
-import { Placeholder } from '@/components/Placeholder';
+import { cardClass } from '@/components/ui/Card';
+import { IconChip } from '@/components/ui/IconChip';
+import { LogoGrid, LogoMarquee } from '@/components/LogoWall';
+import { clientsLogos, partnersLogos } from '@/data/logos';
 import { CTASection } from '@/components/CTASection';
 import { usePageMeta, useJsonLd } from '@/hooks/usePageMeta';
 import { copy, SITE_URL, CONTACT_EMAIL } from '@/utils/content';
@@ -16,7 +19,7 @@ const c = copy('index');
 const [adv, , ind, svc, rel, trusted, tech, team, routes] = c.sections;
 export default function Home() {
   usePageMeta(c.title, c.description, '/');
-  useJsonLd('ld-org', { '@context': 'https://schema.org', '@type': 'Organization', name: 'Solomon Radclyffe', url: SITE_URL, email: CONTACT_EMAIL, areaServed: ['Middle East', 'Africa', 'Eastern Europe'] });
+  useJsonLd('ld-org', { '@context': 'https://schema.org', '@type': 'Organization', name: 'Solomon Radclyffe Intelligent Solutions', url: SITE_URL, email: CONTACT_EMAIL, areaServed: ['Middle East', 'Africa', 'Eastern Europe'] });
   return (
     <>
       <Hero variant="full" display title={c.h1} lead={c.lead} image={IMG.homeHero} alt={c.heroImages![0].alt} position="70% center"
@@ -42,8 +45,8 @@ export default function Home() {
       {/* Solutions grid on dark */}
       <Section tone="dark">
         <SectionHeading eyebrow="Solutions" title={c.sections[1].h2} lead={c.sections[1].intro} />
-        <div className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-          {solutions.map((s, i) => <div key={s.slug} className="bg-ink"><SolutionCard s={s} index={i} dark /></div>)}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {solutions.map((s, i) => <SolutionCard key={s.slug} s={s} index={i} dark />)}
         </div>
       </Section>
 
@@ -76,7 +79,7 @@ export default function Home() {
         <SectionHeading eyebrow="Services" title={svc.h2} lead={svc.intro} />
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {svc.items.map((i, n) => (
-            <article key={i.h} className="reveal border-t-2 border-ink pt-5"><span className="font-mono text-sm text-brand">0{n + 1}</span><h3 className="mt-2 text-h3 font-semibold">{i.h}</h3><p className="mt-3 text-steel">{i.p}</p></article>
+            <article key={i.h} className="reveal border-t-2 border-ink pt-5"><h3 className="mt-2 text-h3 font-semibold">{i.h}</h3><p className="mt-3 text-steel">{i.p}</p></article>
           ))}
         </div>
         <Link to="/services" className="link-arrow mt-10">Our delivery process <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -93,15 +96,8 @@ export default function Home() {
 
       {/* Credibility */}
       <Section tone="mist">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading eyebrow="Credibility" title={trusted.h2} lead={trusted.intro} />
-            <p className="reveal mt-6 flex items-start gap-3 text-sm text-steel"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />Client names as previously published on this site. Logos are shown only once usage permission is confirmed.</p>
-          </div>
-          <div className="reveal">
-            <Placeholder title="verified client logos" className="mt-6" />
-          </div>
-        </div>
+        <SectionHeading eyebrow="Credibility" title={trusted.h2} lead={trusted.intro} />
+        <LogoGrid logos={clientsLogos} className="mt-10" />
       </Section>
 
       {/* Technology */}
@@ -109,8 +105,9 @@ export default function Home() {
         <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div><SectionHeading eyebrow="Technology" title={tech.h2} lead={tech.intro} />
             <Link to="/technology-partners" className="link-arrow mt-6">Technology approach <ArrowRight size={16} aria-hidden="true" /></Link></div>
-          <Placeholder title="verified technology partner logos" />
+          <p className="reveal text-steel lg:pt-10">Equipment from established manufacturers, specified to suit your site and integrated into one platform.</p>
         </div>
+        <LogoMarquee logos={partnersLogos} label="Technology manufacturers we work with" className="mt-14" />
       </Section>
 
       {/* Engineering */}
@@ -127,10 +124,11 @@ export default function Home() {
       {/* Routes CTA */}
       <Section>
         <SectionHeading title={routes.h2} lead={routes.intro} />
-        <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
           {routes.items.map((i, n) => (
-            <Link key={i.h} to="/contact" className="reveal group flex flex-col bg-white p-7 transition-colors hover:bg-mist">
-              <h3 className="text-h3 font-semibold">{i.h}</h3><p className="mt-3 flex-1 text-steel">{i.p}</p>
+            <Link key={i.h} to={['/contact', '/contact', '/careers'][n]} className={`reveal group flex flex-col p-7 ${cardClass({ interactive: true })}`}>
+              <IconChip name={['Handshake', 'Wrench', 'Users'][n]} />
+              <h3 className="mt-5 text-h3 font-semibold">{i.h}</h3><p className="mt-3 flex-1 text-steel">{i.p}</p>
               <span className="link-arrow mt-6">{['Speak to an Expert', 'Request support', 'Join our team'][n]}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></span>
             </Link>
           ))}

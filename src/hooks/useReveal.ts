@@ -1,14 +1,21 @@
 import { useEffect } from 'react';
-/** Adds .in to .reveal elements as they scroll into view. Respects reduced motion via CSS. */
+/** Adds .in to .reveal elements as they scroll into view. Also picks up elements added later (lazy pages mount after the layout). */
 export function useReveal() {
   useEffect(() => {
     document.documentElement.classList.add('js');
-    const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal:not(.in)'));
-    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+    const scan = (io: IntersectionObserver | null) => {
+      document.querySelectorAll<HTMLElement>('.reveal:not(.in)').forEach((e) => {
+        if (!io) { e.classList.add('in'); return; }
+        io.observe(e);
+      });
+    };
+    if (!('IntersectionObserver' in window)) { scan(null); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-  });
+    scan(io);
+    const mo = new MutationObserver(() => scan(io));
+    mo.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true });
+    return () => { mo.disconnect(); io.disconnect(); };
+  }, []);
 }

@@ -1,6 +1,6 @@
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-sans/500.css';
-@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -17,16 +17,20 @@
 @layer components {
   .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10; }
   .section-y { @apply py-16 sm:py-20 lg:py-24; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-brand; }
+  .eyebrow { @apply text-sm font-medium text-brand; }
   .on-dark .eyebrow { @apply text-brand-light; }
   .on-dark h1, .on-dark h2, .on-dark h3, .on-dark h4 { @apply text-white; }
-  .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 border px-5 py-3 text-[0.95rem] font-medium leading-tight transition-colors duration-200; }
-  .btn-primary { @apply border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark; }
-  .btn-secondary { @apply border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10; }
-  .btn-outline { @apply border-ink-700/30 text-ink hover:border-ink hover:bg-ink hover:text-white; }
+  .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] border px-5 py-3 text-[0.95rem] font-medium leading-tight transition duration-200 active:translate-y-px disabled:cursor-not-allowed; }
+  .btn-sm { @apply min-h-[40px] px-4 py-2 text-sm; }
+  .btn-lg { @apply min-h-[52px] px-6 py-3.5 text-base; }
+  .btn-primary { @apply border-brand bg-brand text-white shadow-[inset_0_1px_0_rgba(255,255,255,.22),0_1px_2px_rgba(11,107,227,.4)] hover:border-brand-dark hover:bg-brand-dark hover:shadow-[inset_0_1px_0_rgba(255,255,255,.22),0_8px_18px_-8px_rgba(11,107,227,.7)]; }
+  .btn-secondary { @apply border-white/30 bg-white/5 text-white hover:border-white/70 hover:bg-white/15; }
+  .btn-outline { @apply border-ink-700/25 bg-white text-ink shadow-[0_1px_2px_rgba(3,8,16,.06)] hover:border-brand hover:text-brand hover:shadow-[0_8px_18px_-10px_rgba(11,107,227,.45)]; }
+  .btn-light { @apply border-white bg-white text-ink shadow-[0_1px_2px_rgba(3,8,16,.2)] hover:bg-mist hover:shadow-[0_8px_18px_-8px_rgba(255,255,255,.4)]; }
+  .btn-ghost { @apply border-transparent bg-transparent text-brand hover:bg-brand-tint; }
   .link-arrow { @apply inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-dark; }
   .on-dark .link-arrow { @apply text-brand-light hover:text-white; }
-  .field { @apply w-full border border-line bg-white px-3.5 py-3 text-base text-ink placeholder:text-steel-light focus:border-brand; }
+  .field { @apply w-full rounded-[10px] border border-line bg-white px-3.5 py-3 text-base text-ink placeholder:text-steel-light focus:border-brand; }
 }
 /* Entrance reveal: content is visible by default; only animates when JS marks it. */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
@@ -35,4 +39,14 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   .js .reveal { opacity: 1; transform: none; }
+}
+
+/* Logo marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 70s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 1.25rem; }
+  .marquee-dup { display: none; }
 }

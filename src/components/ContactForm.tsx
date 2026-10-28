@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/utils/content';
+import { Field as FieldShell } from './ui/Field';
 
 const ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim();
 const TYPES = ['New project or consultation', 'Support on an existing system', 'Maintenance or service contract', 'Careers', 'Something else'];
@@ -64,13 +65,6 @@ export function ContactForm() {
   }
   const err = (k: keyof Values) => errors[k];
   const common = (k: keyof Values) => ({ id: `f-${k}`, 'aria-invalid': !!err(k), 'aria-describedby': err(k) ? `e-${k}` : undefined, value: v[k], onChange: set(k), className: `field ${err(k) ? '!border-red-600' : ''}` });
-  const Field = ({ k, label, required, hint, children }: { k: keyof Values; label: string; required?: boolean; hint?: string; children: React.ReactNode }) => (
-    <div>
-      <label htmlFor={`f-${k}`} className="mb-1.5 block text-sm font-medium text-ink">{label}{required && <span aria-hidden="true" className="text-red-700"> *</span>}{hint && <span className="font-normal text-steel"> ({hint})</span>}</label>
-      {children}
-      {err(k) && <p id={`e-${k}`} className="mt-1.5 text-sm text-red-700">{err(k)}</p>}
-    </div>
-  );
   const errList = Object.values(errors);
   return (
     <form onSubmit={onSubmit} noValidate aria-label="Contact form" className="space-y-5">
@@ -82,16 +76,16 @@ export function ContactForm() {
       )}
       <p className="text-sm text-steel">Fields marked <span className="text-red-700">*</span> are required.</p>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field k="name" label="Full name" required><input {...common('name')} type="text" autoComplete="name" required /></Field>
-        <Field k="company" label="Company" required><input {...common('company')} type="text" autoComplete="organization" required /></Field>
-        <Field k="email" label="Business email" required><input {...common('email')} type="email" autoComplete="email" inputMode="email" required /></Field>
-        <Field k="phone" label="Phone" hint="optional"><input {...common('phone')} type="tel" autoComplete="tel" inputMode="tel" /></Field>
-        <Field k="country" label="Country" required><input {...common('country')} type="text" autoComplete="country-name" required /></Field>
-        <Field k="type" label="Enquiry type" required>
+        <FieldShell id="f-name" error={err('name')} label="Full name" required><input {...common('name')} type="text" autoComplete="name" required /></FieldShell>
+        <FieldShell id="f-company" error={err('company')} label="Company" required><input {...common('company')} type="text" autoComplete="organization" required /></FieldShell>
+        <FieldShell id="f-email" error={err('email')} label="Business email" required><input {...common('email')} type="email" autoComplete="email" inputMode="email" required /></FieldShell>
+        <FieldShell id="f-phone" error={err('phone')} label="Phone" hint="optional"><input {...common('phone')} type="tel" autoComplete="tel" inputMode="tel" /></FieldShell>
+        <FieldShell id="f-country" error={err('country')} label="Country" required><input {...common('country')} type="text" autoComplete="country-name" required /></FieldShell>
+        <FieldShell id="f-type" error={err('type')} label="Enquiry type" required>
           <select {...common('type')} required><option value="">Select…</option>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>
-        </Field>
+        </FieldShell>
       </div>
-      <Field k="message" label="Tell us about the site or project" required><textarea {...common('message')} rows={6} required /></Field>
+      <FieldShell id="f-message" error={err('message')} label="Tell us about the site or project" required><textarea {...common('message')} rows={6} required /></FieldShell>
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Leave this field empty<input ref={honey} type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {(status === 'error' || status === 'unconfigured') && (
         <div role="alert" className="flex gap-3 border border-red-300 bg-red-50 p-4 text-sm text-red-900">

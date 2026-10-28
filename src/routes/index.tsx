@@ -1,8 +1,9 @@
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { MainLayout } from '@/layouts/MainLayout';
+// Home is imported eagerly so the landing page never waits on a second download; other pages stay lazy.
+import Home from '@/pages/Home';
 
-const Home = lazy(() => import('@/pages/Home'));
 const Solutions = lazy(() => import('@/pages/Solutions').then((m) => ({ default: m.SolutionsIndex })));
 const Solution = lazy(() => import('@/pages/Solutions').then((m) => ({ default: m.SolutionPage })));
 const Who = lazy(() => import('@/pages/Company').then((m) => ({ default: m.WhoWeAre })));
@@ -15,6 +16,7 @@ const Industries = lazy(() => import('@/pages/Industries'));
 const Clients = lazy(() => import('@/pages/Showcase').then((m) => ({ default: m.Clients })));
 const Partners = lazy(() => import('@/pages/Showcase').then((m) => ({ default: m.Partners })));
 const Where = lazy(() => import('@/pages/Where'));
+const Careers = lazy(() => import('@/pages/Careers'));
 const Contact = lazy(() => import('@/pages/Contact'));
 const Privacy = lazy(() => import('@/pages/Legal').then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import('@/pages/Legal').then((m) => ({ default: m.Terms })));
@@ -36,6 +38,7 @@ const router = createBrowserRouter([{
     { path: '/clients-projects', element: <Clients /> },
     { path: '/technology-partners', element: <Partners /> },
     { path: '/where-we-operate', element: <Where /> },
+    { path: '/careers', element: <Careers /> },
     { path: '/contact', element: <Contact /> },
     { path: '/privacy-policy', element: <Privacy /> },
     { path: '/terms-of-use', element: <Terms /> },
@@ -43,5 +46,5 @@ const router = createBrowserRouter([{
   ],
 }], { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || undefined });
 export function AppRoutes() {
-  return <Suspense fallback={<div className="min-h-[60vh] bg-ink" aria-busy="true" />}><RouterProvider router={router} /></Suspense>;
+  return <RouterProvider router={router} />;
 }

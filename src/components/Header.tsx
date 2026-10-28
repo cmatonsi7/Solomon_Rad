@@ -53,7 +53,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white">
       <div className="container-site flex h-24 items-center justify-between gap-6">
-        <Link to="/" aria-label="Solomon Radclyffe home"><Logo className="w-[6.5rem] sm:w-[7.5rem]" /></Link>
+        <Link to="/" aria-label="Solomon Radclyffe Intelligent Solutions home"><Logo className="w-[6.5rem] sm:w-[7.5rem]" /></Link>
         <nav aria-label="Primary" className="hidden items-center xl:flex">
           {navigation.map((n) => 'children' in n
             ? <Dropdown key={n.label} item={n} />

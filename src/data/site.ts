@@ -36,6 +36,7 @@ export const navigation = [
   { label: 'Industries', href: '/industries' },
   { label: 'Clients & Projects', href: '/clients-projects' },
   { label: 'Technology Partners', href: '/technology-partners' },
+  { label: 'Careers', href: '/careers' },
 ] as const;
 
 export const footerExplore = [
@@ -56,5 +57,5 @@ export const partnerCategories = copy('technology-partners').sections[0].items;
 export const routes = [
   '/', '/solutions', ...solutions.map((s) => `/solutions/${s.slug}`), '/who-we-are', '/who-we-are/company-story',
   '/who-we-are/vision', '/who-we-are/leadership-board', '/who-we-are/why-solomon-radclyffe', '/services', '/industries',
-  '/clients-projects', '/technology-partners', '/where-we-operate', '/contact', '/privacy-policy', '/terms-of-use',
+  '/clients-projects', '/technology-partners', '/where-we-operate', '/careers', '/contact', '/privacy-policy', '/terms-of-use',
 ];

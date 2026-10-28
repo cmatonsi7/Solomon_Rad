@@ -17,8 +17,8 @@ function Legal({ title, path, intro, sections }: { title: string; path: string; 
 }
 const tbd = (t: string) => <Placeholder title={t} />;
 export function Privacy() {
-  return <Legal title="Privacy Policy" path="/privacy-policy" intro="How Solomon Radclyffe handles personal information submitted through this website. Draft pending legal review." sections={[
-    ['Who we are', <p>Solomon Radclyffe. Contact: <a className="text-brand underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. {`Registered legal entity name and address to be supplied.`}</p>],
+  return <Legal title="Privacy Policy" path="/privacy-policy" intro="How Solomon Radclyffe Intelligent Solutions handles personal information submitted through this website. Draft pending legal review." sections={[
+    ['Who we are', <p>Solomon Radclyffe Intelligent Solutions. Contact: <a className="text-brand underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. {`Registered legal entity name and address to be supplied.`}</p>],
     ['Information the contact form collects', <p>Full name, company, business email, phone number (optional), country, enquiry type and message. We use these details only to respond to your enquiry.</p>],
     ['Legal basis, retention and sharing', tbd('legal basis, retention periods and recipients')],
     ['Cookies and analytics', tbd('cookie and analytics disclosure (none have been configured in this build)')],

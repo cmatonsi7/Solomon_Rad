@@ -6,5 +6,10 @@ export default defineConfig({
   base: process.env.VITE_BASE || '/',
   plugins: [react()],
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
-  build: { chunkSizeWarningLimit: 600 },
+  build: {
+    chunkSizeWarningLimit: 600,
+    // Don't base64-inline small images into JS: it bloated the logos chunk (~106 KB) that the home page blocks on.
+    assetsInlineLimit: 0,
+    rollupOptions: { output: { manualChunks: { react: ['react', 'react-dom', 'react-router-dom'] } } },
+  },
 });
