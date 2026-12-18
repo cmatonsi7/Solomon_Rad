@@ -13,12 +13,17 @@ const dims: Record<string, [number, number]> = {
   'c7d2e541': [2400, 1350], 'e3b81f06': [2400, 1600], 'a9f4c270': [2400, 1602],
   'b5e07d3a': [2400, 1602], 'd81c6e2b': [2400, 1600], 'f2a6c901': [2400, 1600],
   'a4c3e8f7': [2400, 1600], 'c0f5d2a8': [2400, 1427], 'e7b2a5d4': [2400, 1600],
+  '5b8e2c41': [2400, 1600], 'c93a6f12': [2400, 1597], '7d41e0b8': [2400, 1800],
+  'e2f87a35': [2400, 1911], '48b1d9c6': [2400, 3000], 'a06c3e9f': [2400, 1602],
+  'f5d2b710': [2400, 1602], '3c7f95ad': [2400, 1350], 'b9e41a07': [2400, 1339],
+  '1fa8c6d2': [2400, 1600], 'd47b02e9': [2400, 1349], '62c0f4b3': [2400, 1600],
+  '9e35d81a': [2400, 1800],
 };
 export const imageDims = (full: string): [number, number] => dims[full.slice(0, 8)] ?? [1376, 768];
 
 export const IMG = {
   controlRoom: '9f97cb65',
-  homeHero: '9f97cb65',
+  homeHero: '5b8e2c41',
   wall: 'fbe125c3',
   consoles: 'd655fdf6',
   plaza: '01d9d39a',
@@ -50,4 +55,16 @@ export const IMG = {
   xrayScreening: 'a4c3e8f7',
   terminal: 'c0f5d2a8',
   videoConference: 'e7b2a5d4',
+  patchPanel: 'c93a6f12',
+  substation: '7d41e0b8',
+  electrician: 'e2f87a35',
+  drawings: '48b1d9c6',
+  hotelLobby: 'a06c3e9f',
+  connectorCheck: 'f5d2b710',
+  earth: '3c7f95ad',
+  cityWindow: 'b9e41a07',
+  boardroomMics: '1fa8c6d2',
+  serverTechs: 'd47b02e9',
+  siteEngineer: '62c0f4b3',
+  consultation: '9e35d81a',
 } as const;

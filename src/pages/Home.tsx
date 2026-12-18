@@ -24,7 +24,7 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero */}
-      <HomeHero title={c.h1} lead={c.lead} image={IMG.homeHero} alt={c.heroImages![0].alt} badge={c.badge!} regions={c.regions!} cards={c.heroCards!} scrollTo="#clients" />
+      <HomeHero title={c.h1} lead={c.lead} image={c.heroImages![0].id} alt={c.heroImages![0].alt} badge={c.badge!} regions={c.regions!} cards={c.heroCards!} scrollTo="#clients" />
 
       {/* 2. Trust band */}
       <Section surface="ink-deep" id="clients" label="Selected clients" innerClassName="!py-16 md:!py-20">

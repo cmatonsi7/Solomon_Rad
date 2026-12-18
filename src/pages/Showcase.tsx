@@ -2,7 +2,7 @@ import { Hero } from '@/components/Hero';
 import { Section, SectionHeading } from '@/components/Section';
 import { Picture } from '@/components/Picture';
 import { LogoGrid } from '@/components/LogoWall';
-import { clientsLogos } from '@/data/logos';
+import { clientsLogos, partnersLogos } from '@/data/logos';
 import { CaseStudyCard } from '@/components/CaseStudyCard';
 import { PartnerGrid } from '@/components/PartnerGrid';
 import { CTASection } from '@/components/CTASection';
@@ -24,7 +24,7 @@ export function Clients() {
   const [who, env, cta] = c.sections;
   return (
     <>
-      <Hero title={c.h1} lead={c.lead} image={c.heroImages![0].id} alt={c.heroImages![0].alt} trail={[{ label: 'Clients & Projects' }]} primary={{ label: 'Speak to an Expert', to: '/contact' }} />
+      <Hero title={c.h1} lead={c.lead} trail={[{ label: 'Clients & Projects' }]} primary={{ label: 'Speak to an Expert', to: '/contact' }} />
       <Section surface="ink-raised">
         <SectionHeading eyebrow="Project categories" title={who.h2} lead={who.intro} />
         <ItemGrid items={who.items} />
@@ -50,7 +50,7 @@ export function Partners() {
   const [cats, spec, plat, cta] = c.sections;
   return (
     <>
-      <Hero title={c.h1} lead={c.lead} image={c.heroImages![0].id} alt={c.heroImages![0].alt} trail={[{ label: 'Technology Partners' }]} primary={{ label: 'Discuss Your Requirements', to: '/contact' }} />
+      <Hero title={c.h1} lead={c.lead} aside={<LogoGrid logos={partnersLogos} treatment="mono" dense label="Technology partners" />} trail={[{ label: 'Technology Partners' }]} primary={{ label: 'Discuss Your Requirements', to: '/contact' }} />
       <Section surface="ink-raised">
         <SectionHeading eyebrow="Technologies" title={cats.h2} lead={cats.intro} />
         <ItemGrid items={cats.items} />

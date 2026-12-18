@@ -50,7 +50,7 @@ export default function Careers() {
             <p className="text-micro mt-8 flex items-center gap-3 text-fg-mute"><span className="status-dot" aria-hidden="true" />Offices in the UAE and Zimbabwe</p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <Picture id={IMG.meeting} alt="Three professionals discuss documents and a laptop around a table in a bright glass-walled office." priority sizes="(min-width:1024px) 40vw, 100vw" className="col-span-2 aspect-[16/9] w-full" />
+            <Picture id={IMG.serverTechs} alt="Technicians lean over an open rack-mounted server, working on its internals in an equipment room." priority sizes="(min-width:1024px) 40vw, 100vw" className="col-span-2 aspect-[16/9] w-full" />
             <Picture id={IMG.fieldTeam} position="center 25%" alt="Two Solomon Radclyffe engineers in branded hard hats and high-visibility vests hold a rugged tablet beside network racks in a server room." sizes="(min-width:1024px) 20vw, 50vw" className="aspect-[4/3] w-full" />
             <Picture id={IMG.camera} alt="A Solomon Radclyffe technician in a hard hat and high-visibility vest services a dome security camera on a glass office facade from a ladder." sizes="(min-width:1024px) 20vw, 50vw" className="aspect-[4/3] w-full" />
           </div>
@@ -89,7 +89,7 @@ export default function Careers() {
       {/* Story */}
       <Section surface="ink">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <Picture id={IMG.survey} alt="Two technicians inspect electrical wiring in an unfinished office beside a ladder, toolbox, and tablet." className="reveal aspect-[4/3] w-full" />
+          <Picture id={IMG.siteEngineer} alt="An engineer in a white hard hat and high-visibility vest checks a tablet beneath steel framework on a construction site." className="reveal aspect-[4/3] w-full" />
           <div>
             <SectionHeading eyebrow="Life at Solomon Radclyffe" title="From first survey to end of life" lead="We stay with a system through design, installation, commissioning and support, so the people who build it also see how it performs." />
             <div className="reveal mt-12 grid gap-8 sm:grid-cols-3">

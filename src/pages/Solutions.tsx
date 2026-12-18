@@ -18,7 +18,7 @@ export function SolutionsIndex() {
   const [pick, talk, flow, cta] = c.sections;
   return (
     <>
-      <Hero title={c.h1} lead={c.lead} image={c.heroImages![0].id} alt={c.heroImages![0].alt} trail={[{ label: 'Solutions' }]} primary={{ label: 'Speak to an Expert', to: '/contact' }} />
+      <Hero title={c.h1} lead={c.lead} trail={[{ label: 'Solutions' }]} primary={{ label: 'Speak to an Expert', to: '/contact' }} />
       <Section surface="ink-raised">
         <SectionHeading title={pick.h2} lead={pick.intro} />
         <Ruled className="mt-16 sm:grid-cols-2 lg:grid-cols-4">{solutions.map((s, i) => <SolutionCard key={s.slug} s={s} index={i} />)}</Ruled>
@@ -27,7 +27,7 @@ export function SolutionsIndex() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div><SectionHeading eyebrow="Integration" title={talk.h2} lead={talk.intro} />
             <CheckList className="mt-10 text-lg">{talk.bullets.map((b) => <Check key={b}>{b}</Check>)}</CheckList></div>
-          <Picture id={IMG.controlRoom} alt={talk.images?.[0]?.alt ?? ''} className="reveal aspect-[4/3] w-full" />
+          <Picture id={talk.images![0].id} alt={talk.images![0].alt} className="reveal aspect-[4/3] w-full" />
         </div>
       </Section>
       <Section surface="paper-tint">
