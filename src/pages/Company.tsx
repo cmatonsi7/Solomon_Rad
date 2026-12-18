@@ -73,7 +73,7 @@ export function Vision() {
   const talk = copy('solutions').sections[1];
   return (
     <>
-      <Hero title="Our vision" lead="The thinking behind intelligent integration: one coordinated security picture instead of disconnected systems." image={IMG.consoles} alt="Security operations room with consoles facing a large video wall." trail={trail('Vision')} />
+      <Hero title="Our vision" lead="The thinking behind intelligent integration: one coordinated security picture instead of disconnected systems." image={IMG.consoles} alt="Silhouette of a person at a floor-to-ceiling window, looking out over a sprawling city under a hazy sky." trail={trail('Vision')} />
       <Section surface="paper"><div className="mx-auto max-w-3xl"><SectionHeading eyebrow="Integration" title={talk.h2} lead={talk.intro} /><CheckList className="mt-10 text-lg">{talk.bullets.map((b) => <Check key={b}>{b}</Check>)}</CheckList></div></Section>
       <Section surface="ink-raised">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">

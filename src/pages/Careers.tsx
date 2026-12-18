@@ -89,7 +89,7 @@ export default function Careers() {
       {/* Story */}
       <Section surface="ink">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <Picture id={IMG.survey} alt="Two technicians inspect electrical wiring in an unfinished office beside a ladder, toolbox, and tablet." className="reveal aspect-[4/3] w-full" />
+          <Picture id={IMG.survey} alt="An engineer in a white hard hat and high-visibility vest checks a tablet beneath steel framework on a construction site." className="reveal aspect-[4/3] w-full" />
           <div>
             <SectionHeading eyebrow="Life at Solomon Radclyffe" title="From first survey to end of life" lead="We stay with a system through design, installation, commissioning and support, so the people who build it also see how it performs." />
             <div className="reveal mt-12 grid gap-8 sm:grid-cols-3">
