@@ -16,22 +16,23 @@ npm run preview
 ## Deployment
 `dist/` is a static single-page app. Any static host works if unknown paths rewrite to `/index.html`: `public/_redirects` (Netlify/Cloudflare Pages) and `vercel.json` (Vercel) are included. Set `VITE_SITE_URL` to the live domain **before** building (canonical URLs, Open Graph, sitemap).
 
-## GitHub Pages (this repo: cmatonsi7/Solomon_Rad)
-The workflow `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
-1. Repo **Settings > Pages > Build and deployment > Source: GitHub Actions** (one-time).
-2. Push to `main`; watch **Actions**. The site appears at `https://cmatonsi7.github.io/Solomon_Rad/`.
-3. Optional form endpoint: **Settings > Secrets and variables > Actions > Variables**, add `VITE_FORM_ENDPOINT`.
+## Afrihost (live site: https://www.solrad-int.com)
+The workflow `.github/workflows/deploy.yml` builds the site and uploads `dist/` to `public_html/` over FTPS on every push to `main`. It can also be run by hand from **Actions > Deploy to Afrihost > Run workflow**.
 
-How it works: the build uses `VITE_BASE=/Solomon_Rad/` (set in the workflow) so assets and routes live under that sub-path; the router reads the base automatically. Unknown/deep URLs are served `404.html` (a copy of `index.html`), which is the standard single-page-app workaround on Pages. For a custom domain at the root, leave `VITE_BASE` unset (or `/`) and set `VITE_SITE_URL` to the domain.
+One-time setup, in the GitHub repo under **Settings > Secrets and variables > Actions**:
+1. **Secrets:** add `FTP_SERVER` (e.g. `ftp.solrad-int.com`), `FTP_USERNAME` and `FTP_PASSWORD` from the Afrihost hosting account.
+2. **Variables (optional):** `FTP_SERVER_DIR` if the FTP user's home is not the folder above `public_html/` (for an FTP user that lands directly in `public_html`, set it to `./`).
 
-Limitations on GitHub Pages: deep links return HTTP 404 behind the scenes (the page still renders), which can hurt search indexing; `robots.txt`/`sitemap.xml` are only honoured at a domain root, so they matter once you use a custom domain; Pages is static, so the contact form needs an external endpoint. For best SEO later, use a custom domain on a host with real rewrites (Netlify, Cloudflare Pages, Vercel) or add prerendering.
+`public/.htaccess` is copied to the site root. It rewrites unknown paths to `index.html` so deep links work, compresses text files and caches the hashed files in `/assets/` for a year. Its HTTPS and www redirects are commented out: uncomment them once the SSL certificate is active.
+
+The upload keeps a `.ftp-deploy-sync-state.json` file on the server and only sends changed files; do not delete it. Forms send through Web3Forms (key in `src/utils/forms.ts`), so no server code is needed.
 
 ## Environment variables (`.env`)
 | Variable | Purpose |
 |---|---|
-| `VITE_BASE` | Sub-path for GitHub Pages project sites (`/Solomon_Rad/`); omit for root hosting |
+| `VITE_BASE` | Sub-path if the site is ever served from a folder; omit (or `/`) for root hosting, as on Afrihost |
 | `VITE_SITE_URL` | Public URL incl. sub-path, no trailing slash |
-| `VITE_FORM_ENDPOINT` | HTTPS endpoint that accepts the enquiry as JSON (your backend, Formspree, Basin…). **Unset = the form validates, then honestly reports it is not connected and offers the email address. It never fakes success.** |
+| `VITE_WEB3FORMS_KEY` | Optional override for the Web3Forms access key in `src/utils/forms.ts`. The forms report success only when Web3Forms confirms delivery; on failure they offer the email address. |
 | `VITE_SHOW_PLACEHOLDERS` | `false` hides the amber placeholder blocks |
 
 Never put API keys in `VITE_*` variables (they are public). Use a form service with a public form ID, or your own server-side endpoint. The form sends a hidden honeypot and an elapsed-time field; the receiving endpoint should reject honeypot hits, apply rate limiting, and ideally add CAPTCHA (e.g. Turnstile).

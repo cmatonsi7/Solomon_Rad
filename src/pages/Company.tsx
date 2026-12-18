@@ -73,7 +73,7 @@ export function Vision() {
   const talk = copy('solutions').sections[1];
   return (
     <>
-      <Hero title="Our vision" lead="The thinking behind intelligent integration: one coordinated security picture instead of disconnected systems." image={IMG.consoles} alt="Security operations room with consoles facing a large video wall." trail={trail('Vision')} />
+      <Hero title="Our vision" lead="The thinking behind intelligent integration: one coordinated security picture instead of disconnected systems." image={IMG.consoles} position="75% center" alt="Silhouette of a person at a floor-to-ceiling window, looking out over a sprawling city under a hazy sky." trail={trail('Vision')} />
       <Section surface="paper"><div className="mx-auto max-w-3xl"><SectionHeading eyebrow="Integration" title={talk.h2} lead={talk.intro} /><CheckList className="mt-10 text-lg">{talk.bullets.map((b) => <Check key={b}>{b}</Check>)}</CheckList></div></Section>
       <Section surface="ink-raised">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
@@ -94,7 +94,7 @@ export function Leadership() {
   const c = copy('who-we-are/leadership-board'); usePageMeta(c.title, c.description, '/who-we-are/leadership-board');
   return (
     <>
-      <Hero title="Leadership & board" lead="A privately held group with a global board of 50+ years' combined experience." image={IMG.meeting} alt="Three professionals discuss documents and a laptop around a table in a bright glass-walled office." trail={trail('Leadership & Board')} />
+      <Hero title="Leadership & board" lead="A privately held group with a global board of 50+ years' combined experience." image={IMG.boardroom} alt="Three executives at a wooden boardroom table fitted with conference microphones and screens, one leaning in to speak." trail={trail('Leadership & Board')} />
       <Section surface="paper">
         <SectionHeading eyebrow="Our founders" title="The people accountable for delivery" lead="Solomon Radclyffe is led by its founders, who pair disciplined programme delivery and operational leadership with entrepreneurial experience in security and technology integration." />
       </Section>

@@ -237,6 +237,7 @@ Marquees must be built as a duplicated track (content rendered twice) inside an 
 - All icons inline SVG, 1.5px stroke, `currentColor`. No icon font, no raster icons.
 - Lazy-load every image below the fold; the hero photograph is eager with `fetchpriority="high"`.
 - `theme-color` meta changes from `#ffffff` to `#07090D`.
+- No third-party brand marks, logos or wordmarks may be visible in any photograph on the site. Where a mark appears, crop it out or choose another image. This applies to equipment, clothing, buildings and on-screen software. Prefer silhouettes, close crops and faceless framing where the subject allows.
 - The logo is currently a light-theme WebP. A reversed version is required for the nav and footer — until one exists, render the wordmark as text in IBM Plex Sans 500.
 
 ---

@@ -35,4 +35,6 @@ Minimum size: 2400px on the long side. Licence: free for commercial use (e.g. Un
 
 Done so far: row 4 (Pexels 5966513), row 9 (Pexels 19317897), row 10 (Pexels 17489157), row 5 (Pexels 12608612), row 6 (Pexels 274886), row 7 (Pexels 34182544), row 8 (Pexels 37847918, cropped), row 12 (Pexels 37772239), row 11 (Pexels 1181745).
 
+Done 2026-12-18 from image-picks-final.md: row 1 (30576172), row 3 (5354507), row 13 (9889066), row 14 (5691588, cropped), row 15 (5584052, cropped), row 17 (6758532), row 19 (4792515), row 20 (30596273), row 22 (30560228), row 23 (6949494), row 24 (41218208), row 25 (8960944), row 26 (8441785, cropped). No photo: rows 2, 16 and 21 (16 and 21 dropped: building signage and logos in the skylines). Row 18 is now a partner logo wall. Crops: `scripts/crop-previews.mjs`; WebP: `scripts/convert-images.mjs`; originals in the gitignored `.image-work/`.
+
 Several sections currently share one photo (rows marked "2nd use"); each now gets its own.
