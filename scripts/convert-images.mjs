@@ -6,6 +6,9 @@
 //        else .image-work/originals/px-<px>.jpg
 // Writes src/assets/img/<id>-sm.webp (400w), -md.webp (800w), -lg.webp (2400w)
 // Prints the `dims` lines to paste into src/data/images.ts.
+//
+// Quality defaults to 86/86/90. For a soft image where a smaller file is
+// worth more than detail:  QUALITY=low node scripts/convert-images.mjs
 
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -15,7 +18,17 @@ import sharp from 'sharp'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const WORK = join(ROOT, '.image-work')
 const OUT = join(ROOT, 'src/assets/img')
-const SIZES = [['sm', 400, 80], ['md', 800, 80], ['lg', 2400, 78]]
+// WebP quality per size. 90/86 is the default because the earlier 78 visibly
+// smeared anything with fine detail — small text on workwear, fabric texture,
+// hard architectural edges. Soft stock photography survived 78; our own shoot
+// photos and AI-generated images do not. The md variant matters most: it is
+// what phones actually download, so it must not be the mushy one.
+// Cost of the change is roughly +90 KB on a 2400px photo, which is worth it.
+// Pass QUALITY=low for a genuinely soft image where the smaller file wins.
+const LOW = process.env.QUALITY === 'low'
+const SIZES = LOW
+  ? [['sm', 400, 80], ['md', 800, 80], ['lg', 2400, 78]]
+  : [['sm', 400, 86], ['md', 800, 86], ['lg', 2400, 90]]
 
 /** Pexels id -> site id (8 hex). */
 const JOBS = [
