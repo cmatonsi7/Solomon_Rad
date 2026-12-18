@@ -5,9 +5,12 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html
+    # Permissions are set explicitly (folders 755, files 644) rather than copied from the
+    # repository checkout, which cPanel creates private; copying them locks the web server out.
+    - /bin/chmod 755 $DEPLOYPATH
     # Hashed build files first, replacing the previous set so old files don't pile up.
     - /bin/mkdir -p $DEPLOYPATH/assets
-    - /bin/rsync -a --delete assets/ $DEPLOYPATH/assets/
+    - /bin/rsync -rlt --perms --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete assets/ $DEPLOYPATH/assets/
     # Then everything else (index.html, .htaccess, icons, sitemap). Other files in
     # public_html, such as .well-known for SSL, are left alone.
-    - /bin/rsync -a --exclude=.git --exclude=.cpanel.yml --exclude=.nojekyll --exclude=assets ./ $DEPLOYPATH/
+    - /bin/rsync -rlt --perms --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --exclude=.git --exclude=.cpanel.yml --exclude=.nojekyll --exclude=assets ./ $DEPLOYPATH/
