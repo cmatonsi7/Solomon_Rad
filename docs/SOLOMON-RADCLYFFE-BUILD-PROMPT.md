@@ -6,7 +6,7 @@ Paste this into a coding model with `SOLOMON-RADCLYFFE-DESIGN.md` attached, or u
 
 Redesign the homepage of **Solomon Radclyffe Intelligent Solutions**, an enterprise security systems integrator founded in the UAE in 2007, operating across the Middle East, Africa and Eastern Europe, with offices in the UAE and Zimbabwe. They consult, design, install, integrate and maintain surveillance, access control, detection, screening, command-and-control, network and AV systems for airports, banks, energy sites, towers, campuses and construction projects.
 
-The existing site is React + Vite + Tailwind + shadcn, deployed to GitHub Pages under the base path `/Solomon_Rad/`. **Reskin it in place.** Keep the routing, the interior pages and the optimised WebP assets. Do not rebuild from scratch and do not rewrite the copy — the existing copy is good and should be reused verbatim.
+The existing site is React + Vite + Tailwind + shadcn, deployed to Afrihost at the domain root (www.solrad-int.com), so the Vite base is `/`. **Reskin it in place.** Keep the routing, the interior pages and the optimised WebP assets. Do not rebuild from scratch and do not rewrite the copy — the existing copy is good and should be reused verbatim.
 
 ## Direction
 
@@ -134,7 +134,7 @@ Visible focus ring on everything interactive: 1px `--signal-bright` with 2px off
 
 ## Technical
 
-All icons as inline SVG at 1.5px stroke using `currentColor` — no icon fonts, no rasters. Lazy-load everything below the fold; the hero photo is eager with `fetchpriority="high"`. Change the `theme-color` meta from `#ffffff` to `#07090D`. Respect the `/Solomon_Rad/` base path on every asset. The existing logo is a light-theme WebP with no reversed version — set the wordmark in IBM Plex Sans 500 for the nav and footer until a reversed mark is supplied.
+All icons as inline SVG at 1.5px stroke using `currentColor` — no icon fonts, no rasters. Lazy-load everything below the fold; the hero photo is eager with `fetchpriority="high"`. Change the `theme-color` meta from `#ffffff` to `#07090D`. The site is served from the domain root: never set `VITE_BASE` and never hardcode a `/Solomon_Rad/` prefix. The existing logo is a light-theme WebP with no reversed version — set the wordmark in IBM Plex Sans 500 for the nav and footer until a reversed mark is supplied.
 
 ## Deliverable
 

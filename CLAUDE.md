@@ -13,7 +13,9 @@ Read it before changing any component. It is authoritative over anything in this
 - No colour or effect inline. If a value is needed, add it to the `:root` token block first.
 - Hover brightens hairlines. Cards never lift, scale or translate.
 - Copy is final — reuse the existing strings verbatim, do not rewrite them.
-- Every asset path respects the `/Solomon_Rad/` base.
+- The site is served from the domain root, so the Vite base is `/`. Never set
+  `VITE_BASE` and never hardcode a `/Solomon_Rad/` prefix — that was the old
+  GitHub Pages path and it breaks every asset URL on the live site.
 
 ## Commands
 - `npm run dev`

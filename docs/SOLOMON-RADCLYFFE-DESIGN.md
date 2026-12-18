@@ -1,7 +1,7 @@
 # Solomon Radclyffe — Design Brief
 
 **Project:** Solomon Radclyffe Intelligent Solutions — homepage redesign
-**Current build:** React + Vite + Tailwind + shadcn, deployed to GitHub Pages at `/Solomon_Rad/`
+**Current build:** React + Vite + Tailwind + shadcn, deployed to Afrihost at the domain root (www.solrad-int.com). Vite base is `/`.
 **Scope of this brief:** visual system + homepage. Interior routes (`/solutions/*`, `/industries`, `/services`, `/technology-partners`, `/careers`, `/contact`) inherit the same tokens and components.
 **Direction:** Control room — dark instrumentation surfaces, hairline geometry, signal blue.
 
