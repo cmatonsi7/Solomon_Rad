@@ -5,7 +5,7 @@
  */
 const ENDPOINT = 'https://api.web3forms.com/submit';
 export const WEB3FORMS_KEY =
-  (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() || '2666ec91-44f2-415e-bdb4-7a5ba32b0ad4';
+  (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined)?.trim() || 'd936e36a-a457-4feb-b40c-e74df14143fb';
 
 /** Sends one submission. Resolves only when Web3Forms confirms it; throws otherwise. */
 export async function sendForm(subject: string, fields: Record<string, string>): Promise<void> {

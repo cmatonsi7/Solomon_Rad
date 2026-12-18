@@ -7,6 +7,7 @@ import { CONTACT_EMAIL } from '@/utils/content';
 
 const col = 'text-sm text-fg-mute transition-colors duration-200 hover:text-fg-strong';
 const company: [string, string][] = [['Who We Are', '/who-we-are'], ['Company Story', '/who-we-are/company-story'], ['Vision', '/who-we-are/vision'], ['Leadership & Board', '/who-we-are/leadership-board'], ['Why Solomon Radclyffe', '/who-we-are/why-solomon-radclyffe'], ['Careers', '/careers']];
+const legal: [string, string][] = [['Privacy Policy', '/privacy-policy'], ['Terms of Use', '/terms-of-use']];
 
 function Column({ title, links }: { title: string; links: [string, string][] }) {
   return (
@@ -32,7 +33,10 @@ export function Footer() {
           </div>
           <Column title="Solutions" links={solutions.map((s) => [s.name, `/solutions/${s.slug}`])} />
           <Column title="Company" links={company} />
-          <Column title="Explore" links={footerExplore.map((l) => [l.label, l.href])} />
+          <div className="space-y-12">
+            <Column title="Explore" links={footerExplore.map((l) => [l.label, l.href])} />
+            <Column title="Legal" links={legal} />
+          </div>
         </div>
         <div className="text-micro mt-20 flex flex-col gap-4 border-t border-hairline pt-6 text-fg-mute md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Solomon Radclyffe Intelligent Solutions. All rights reserved.</p>
