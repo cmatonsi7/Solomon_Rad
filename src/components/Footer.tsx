@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Wordmark } from './Wordmark';
+import { Logo } from './Logo';
 import { FrameLines } from './Section';
 import { ArrowLink } from './ui/ArrowLink';
 import { solutions, footerExplore } from '@/data/site';
@@ -22,8 +22,8 @@ export function Footer() {
     <footer className="surface-ink-deep relative">
       <FrameLines />
       <div className="container-site relative pb-10 pt-[72px] md:pt-[136px]">
-        <Link to="/" aria-label="Solomon Radclyffe Intelligent Solutions home" className="inline-block max-w-full">
-          <Wordmark className="text-[clamp(44px,8vw,96px)]" />
+        <Link to="/" aria-label="Solomon Radclyffe Intelligent Solutions home" className="inline-block">
+          <Logo className="h-16 md:h-20" sizes="(min-width:768px) 125px, 100px" />
         </Link>
         <div className="mt-16 grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>

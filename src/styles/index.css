@@ -234,6 +234,8 @@
     background-color: transparent; border-bottom: 1px solid transparent;
     transition: height 240ms ease, background-color 240ms ease, border-color 240ms ease;
   }
+  .site-header .brand-logo { height: 60px; transition: height 240ms ease; }
+  .site-header.is-scrolled .brand-logo, .site-header.is-open .brand-logo { height: 46px; }
   .site-header.is-scrolled, .site-header.is-open { height: var(--nav-h-compact); background-color: var(--ink-veil); border-bottom-color: var(--line); }
   .site-header.is-open { background-color: var(--ink); }
   .nav-panel {

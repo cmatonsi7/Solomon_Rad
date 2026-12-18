@@ -4,12 +4,17 @@ export type ImgSize = 'sm' | 'md' | 'lg';
 export const imageUrl = (id: string, size: ImgSize): string =>
   modules[`../assets/img/${id.slice(0, 8)}-${size}.webp`] ?? '';
 
-/** Intrinsic aspect ratios (w, h of the original files) to prevent layout shift. */
-const portrait = new Set(['3e19e90a', '4f12248e', 'd4aba242']);
-export const imageDims = (full: string): [number, number] => {
-  const id = full.slice(0, 8);
-  return portrait.has(id) ? [848, 1264] : id === '49fc00ca' ? [1264, 848] : [1376, 768];
+/** Intrinsic dimensions (w, h of the source files) to prevent layout shift. Anything not listed is 1376x768. */
+const dims: Record<string, [number, number]> = {
+  '3e19e90a': [848, 1264], '4f12248e': [848, 1264], '49fc00ca': [1264, 848],
+  'f65d1848': [1027, 1531], 'd4aba242': [1027, 1531], 'c4045ade': [1679, 937],
+  'a1f0c3d7': [1165, 1350], 'b7e2d915': [1254, 1254],
+  // Stock photos (Pexels licence), large size exported at 2400px wide.
+  'c7d2e541': [2400, 1350], 'e3b81f06': [2400, 1600], 'a9f4c270': [2400, 1602],
+  'b5e07d3a': [2400, 1602], 'd81c6e2b': [2400, 1600], 'f2a6c901': [2400, 1600],
+  'a4c3e8f7': [2400, 1600], 'c0f5d2a8': [2400, 1427], 'e7b2a5d4': [2400, 1600],
 };
+export const imageDims = (full: string): [number, number] => dims[full.slice(0, 8)] ?? [1376, 768];
 
 export const IMG = {
   controlRoom: '9f97cb65',
@@ -34,4 +39,15 @@ export const IMG = {
   survey: '0685a2b8',
   lab: '3e19e90a',
   ops: '22d2e9eb',
+  founderSolomon: 'a1f0c3d7',
+  founderConal: 'b7e2d915',
+  commandCentre: 'c7d2e541',
+  domeCamera: 'e3b81f06',
+  serverRacks: 'a9f4c270',
+  speedGates: 'b5e07d3a',
+  fenceCamera: 'd81c6e2b',
+  vehicleBarriers: 'f2a6c901',
+  xrayScreening: 'a4c3e8f7',
+  terminal: 'c0f5d2a8',
+  videoConference: 'e7b2a5d4',
 } as const;

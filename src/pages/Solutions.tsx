@@ -4,13 +4,13 @@ import { Section, SectionHeading } from '@/components/Section';
 import { SolutionCard, Check, CheckList, Steps, Ruled } from '@/components/Cards';
 import { Picture } from '@/components/Picture';
 import { Icon } from '@/components/Icon';
-import { Placeholder } from '@/components/Placeholder';
 import { CTASection } from '@/components/CTASection';
 import { ArrowLink, CardIndex } from '@/components/ui';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { copy } from '@/utils/content';
 import { solutions, solutionBySlug, industries } from '@/data/site';
 import { IMG } from '@/data/images';
+import { solutionScope } from '@/data/drafts';
 
 export function SolutionsIndex() {
   const c = copy('solutions');
@@ -77,8 +77,8 @@ export function SolutionPage() {
       <Section surface="paper-tint">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <SectionHeading eyebrow="Technical detail" title="Specifications and reference projects" />
-            <Placeholder title={`${s.name}: technical capabilities`} className="mt-10" />
+            <SectionHeading eyebrow="Technical detail" title="What we specify and install" />
+            <CheckList className="mt-10">{(solutionScope[slug] ?? []).map((b) => <Check key={b}>{b}</Check>)}</CheckList>
           </div>
           <div>
             <SectionHeading eyebrow="Sectors" title="Where this applies" />

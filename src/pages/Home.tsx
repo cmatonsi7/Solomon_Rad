@@ -37,7 +37,7 @@ export default function Home() {
       <Section surface="paper">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="reveal relative">
-            <Picture id={IMG.fieldTeam} alt="Two maintenance workers in navy uniforms examine a tablet inside an unfinished building." className="aspect-[4/5] w-full sm:aspect-[4/3] lg:aspect-[4/5]" />
+            <Picture id={IMG.fieldTeam} position="center 30%" alt="Two Solomon Radclyffe engineers in branded hard hats and high-visibility vests hold a rugged tablet beside network racks in a server room." className="aspect-[4/5] w-full sm:aspect-[4/3] lg:aspect-[4/5]" />
             <div className="tone-dark absolute inset-x-0 bottom-0 grid grid-cols-2 gap-6 bg-ink-veil p-6 sm:inset-x-auto sm:left-0 sm:w-[26rem] sm:p-8">
               {companyStats.map((s) => <StatBlock key={s.label} {...s} />)}
             </div>
@@ -83,7 +83,7 @@ export default function Home() {
       <Section surface="ink" bare>
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[22rem] lg:min-h-full">
-            <Picture id={IMG.camera} alt={rel.images![0].alt} className="absolute inset-0 h-full w-full" />
+            <Picture id={IMG.camera} alt={rel.images![0].alt} position="50% center" className="absolute inset-0 h-full w-full" />
           </div>
           <div className="section-y px-5 md:px-12 lg:pl-16 lg:pr-[calc(max(24px,(100vw_-_1328px)/2)_+_24px)]">
             <SectionHeading eyebrow="Services" title={svc.h2} lead={svc.intro} />
@@ -130,7 +130,7 @@ export default function Home() {
             <SectionHeading eyebrow="Engineering" title={team.h2} />
             <CheckList className="mt-10 text-lg text-fg">{team.bullets.map((b) => <Check key={b}>{b}</Check>)}</CheckList>
           </div>
-          <Picture id={IMG.serverRoom} alt="Two IT technicians inspect a tablet beside network server racks in a cable-filled server room." className="reveal aspect-[4/5] max-h-[36rem] w-full" />
+          <Picture id={IMG.serverRoom} alt="Two Solomon Radclyffe engineers in hard hats and safety glasses review a rugged tablet beside network server racks." className="reveal aspect-[4/5] max-h-[36rem] w-full" />
         </div>
       </Section>
 

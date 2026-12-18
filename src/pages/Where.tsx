@@ -2,9 +2,9 @@ import { Hero } from '@/components/Hero';
 import { Section, SectionHeading } from '@/components/Section';
 import { Ruled } from '@/components/Cards';
 import { Icon } from '@/components/Icon';
-import { Placeholder } from '@/components/Placeholder';
 import { CTASection } from '@/components/CTASection';
-import { CardIndex } from '@/components/ui';
+import { ArrowLink, CardIndex } from '@/components/ui';
+import { offices, telHref } from '@/data/site';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { copy } from '@/utils/content';
 
@@ -17,9 +17,10 @@ export default function Where() {
       <Section surface="paper">
         <SectionHeading eyebrow="Our offices" title={bases.h2} lead={bases.intro} />
         <Ruled className="mt-14 md:grid-cols-2">
-          {bases.items.map((i) => <article key={i.h} className="card reveal"><Icon name="MapPin" size={24} className="icon-signal" /><h3 className="text-h3 mt-6">{i.h}</h3><p className="mt-3 text-fg-mute">{i.p}</p></article>)}
+          {bases.items.map((i) => <article key={i.h} className="card reveal"><Icon name="MapPin" size={24} className="icon-signal" /><h3 className="text-h3 mt-6">{i.h}</h3><p className="mt-3 text-fg-mute">{i.p}</p>
+            {offices.filter((o) => o.country === i.h).map((o) => <div key={o.country}><address className="mt-6 not-italic text-fg-strong">{o.address.map((l) => <span key={l} className="block">{l}</span>)}</address>
+            <ul className="mt-6 space-y-2">{o.phones.map((n) => <li key={n}><ArrowLink href={telHref(n)}>{n}</ArrowLink></li>)}</ul></div>)}</article>)}
         </Ruled>
-        <Placeholder title="office addresses and phone numbers" className="mt-8" />
       </Section>
       <Section surface="ink">
         <SectionHeading eyebrow="Delivery regions" title={reach.h2} lead={reach.intro} />

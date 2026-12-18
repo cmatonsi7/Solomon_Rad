@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { navigation } from '@/data/site';
-import { Wordmark } from './Wordmark';
+import { Logo } from './Logo';
 import { Button } from './ui/Button';
 import { cn } from './ui/cn';
 
@@ -114,7 +114,7 @@ export function Header() {
       </div>
 
       <div className="container-site relative z-10 flex h-full items-center justify-between gap-6">
-        <Link to="/" aria-label="Solomon Radclyffe Intelligent Solutions home" className="shrink-0"><Wordmark className="text-[19px]" /></Link>
+        <Link to="/" aria-label="Solomon Radclyffe Intelligent Solutions home" className="shrink-0"><Logo className="brand-logo" sizes="92px" /></Link>
         <nav aria-label="Primary" className="hidden items-center lg:flex">
           {navigation.map((n) => 'children' in n
             ? <Dropdown key={n.label} item={n} />
