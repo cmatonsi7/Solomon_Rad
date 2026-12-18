@@ -35,7 +35,7 @@ export default function Industries() {
       </Section>
       <Section surface="ink">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <Picture id={fail.images![0].id} alt={fail.images![0].alt} className="reveal aspect-[4/3] w-full" />
+          <Picture id={IMG.perimeter} alt={fail.images![0].alt} className="reveal aspect-[4/3] w-full" />
           <div><SectionHeading eyebrow="Risk" title={fail.h2} lead={fail.intro} /></div>
         </div>
       </Section>

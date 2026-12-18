@@ -14,15 +14,13 @@ function fit(l: Logo, area: number, maxW: number, maxH: number): CSSProperties {
 type Treatment = 'mono' | 'vendor';
 const treat: Record<Treatment, string> = { mono: 'logo-mono', vendor: 'logo-vendor' };
 
-/** Static logo grid in a ruled table of hairline cells. `dense` packs a long list into a hero column. */
-export function LogoGrid({ logos, className, treatment = 'vendor', dense, label }: {
-  logos: Logo[]; className?: string; treatment?: Treatment; dense?: boolean; label?: string;
-}) {
+/** Static logo grid in a ruled table of hairline cells. */
+export function LogoGrid({ logos, className, treatment = 'vendor' }: { logos: Logo[]; className?: string; treatment?: Treatment }) {
   return (
-    <ul aria-label={label} className={cn('ruled', dense ? 'grid-cols-5 sm:grid-cols-7 lg:grid-cols-5' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5', className)}>
+    <ul className={cn('ruled grid-cols-2 sm:grid-cols-3 lg:grid-cols-5', className)}>
       {logos.map((l) => (
-        <li key={l.name} className={cn('card flex items-center justify-center', dense ? 'h-16 !p-2.5' : 'h-28 !p-5')}>
-          <img src={l.src} alt={l.name} width={l.w} height={l.h} loading="lazy" decoding="async" style={dense ? fit(l, 1500, 64, 30) : fit(l, 9000, 150, 64)} className={cn('max-w-full object-contain', treat[treatment])} />
+        <li key={l.name} className="card flex h-28 items-center justify-center !p-5">
+          <img src={l.src} alt={l.name} width={l.w} height={l.h} loading="lazy" decoding="async" style={fit(l, 9000, 150, 64)} className={cn('max-w-full object-contain', treat[treatment])} />
         </li>
       ))}
     </ul>

@@ -43,8 +43,8 @@
     "bullets": [],
     "images": [
      {
-      "id": "a06c3e9f",
-      "alt": "A bright marble hotel lobby with a gold-framed entrance, white seating and a carpeted walkway leading to glass doors."
+      "id": "d7b70510-feca-4b6b-a66f-e75505baa290",
+      "alt": "Businessman using an electronic kiosk beside glass turnstiles in a modern city office lobby."
      }
     ]
    },
@@ -53,6 +53,12 @@
     "intro": "If you are planning a build, a refurbishment or a security upgrade, involving us early is where the savings are.",
     "items": [],
     "bullets": []
+   }
+  ],
+  "heroImages": [
+   {
+    "id": "01d9d39a-9aa9-444f-94f9-5bef4d378ee7",
+    "alt": "Wet nighttime plaza outside a glass office building with illuminated turnstiles, pedestrians, and blue accent lighting."
    }
   ]
  },
@@ -69,8 +75,8 @@
     "bullets": [],
     "images": [
      {
-      "id": "9e35d81a",
-      "alt": "A consultant in a suit and glasses reviews paperwork across a desk with a client."
+      "id": "49fc00ca-a7ef-469a-9f3c-1f38a46931b7",
+      "alt": "Three professionals discuss documents and a laptop around a table in a bright glass-walled office."
      }
     ]
    },
@@ -291,8 +297,8 @@
   ],
   "heroImages": [
    {
-    "id": "5b8e2c41",
-    "alt": "An operator stands with his hands clasped behind his head, facing a video wall of camera feeds in a dim security control room lined with monitoring consoles."
+    "id": "9f97cb65-7884-4938-9426-60eb30725d8b",
+    "alt": "Two operators work at computer consoles in a dark control room facing a large wall of blurred display screens."
    }
   ],
   "badge": "Operating since 2007 · UAE · Zimbabwe",
@@ -362,8 +368,8 @@
     "bullets": [],
     "images": [
      {
-      "id": "7d41e0b8",
-      "alt": "An electrical substation at dusk, seen through a chain-link security fence topped with barbed wire."
+      "id": "aab2466b-fb04-4f40-8033-4918cc61963c",
+      "alt": "Fenced industrial facility with storage tanks, pipes, security lights, and a gravel road at dusk."
      }
     ]
    },
@@ -437,8 +443,8 @@
     "bullets": [],
     "images": [
      {
-      "id": "48b1d9c6",
-      "alt": "Two people mark up detailed architectural drawings with pencils on a table spread with building plans."
+      "id": "4f12248e-d087-436e-a19d-d8735ee49a05",
+      "alt": "Technician uses a tablet and screwdriver to inspect wiring inside an open electrical control cabinet."
      }
     ]
    },
@@ -484,8 +490,8 @@
   ],
   "heroImages": [
    {
-    "id": "e2f87a35",
-    "alt": "An electrician's hands strip a cable with pliers above a row of half-installed wall sockets and a red junction box."
+    "id": "0685a2b8-1247-4034-bfcc-eb1a39e2a4f9",
+    "alt": "Two technicians inspect electrical wiring in an unfinished office beside a ladder, toolbox, and tablet."
    }
   ]
  },
@@ -545,8 +551,8 @@
     ],
     "images": [
      {
-      "id": "c93a6f12",
-      "alt": "Close-up of a fibre-optic patch panel, with dozens of aqua and yellow patch cords terminated in labelled connectors."
+      "id": "9f97cb65-7884-4938-9426-60eb30725d8b",
+      "alt": "Two operators work at computer consoles in a dark control room facing a large wall of blurred display screens."
      }
     ]
    },
@@ -574,6 +580,12 @@
     "intro": "Send us the site and the risk you are trying to close. We will tell you which disciplines are involved, what a survey would cover, and whether you need to appoint anyone at all.",
     "items": [],
     "bullets": []
+   }
+  ],
+  "heroImages": [
+   {
+    "id": "22d2e9eb-7a60-4fb4-93e7-dd5dd5946a3e",
+    "alt": "Two operators monitor multiple screens in a dark control room beneath a large curved video wall."
    }
   ]
  },
@@ -933,8 +945,8 @@
     "bullets": [],
     "images": [
      {
-      "id": "f5d2b710",
-      "alt": "A hand holds a screwdriver beside the connector panel of an equipment enclosure."
+      "id": "3e19e90a-789b-412c-9d71-1823c5628cfa",
+      "alt": "Two researchers test a small circuit on a tripod beside laboratory instruments, cables, and a laptop."
      }
     ]
    },
@@ -949,6 +961,12 @@
     "intro": "Send drawings, a bill of quantities, or simply the risk you are trying to remove. You will get a written approach and an honest view of the budget.",
     "items": [],
     "bullets": []
+   }
+  ],
+  "heroImages": [
+   {
+    "id": "4f9210de-0f0c-4f75-8dfe-d974901ad550",
+    "alt": "Three server racks with blinking lights and bundled cables in a blue-lit data center, with a blurred person in the background."
    }
   ]
  },
@@ -1020,8 +1038,8 @@
   ],
   "heroImages": [
    {
-    "id": "3c7f95ad",
-    "alt": "Earth seen from space, with Africa, the Arabian Peninsula and Europe in daylight against a black sky."
+    "id": "ea3200da-2592-49fc-8550-e0f09a782a00",
+    "alt": "Nighttime skyline beside a waterfront, with illuminated towers and curving highways filled with light trails."
    }
   ]
  },

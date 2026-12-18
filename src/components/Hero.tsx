@@ -1,30 +1,20 @@
-import type { ReactNode } from 'react';
 import { Button } from './ui/Button';
 import { Picture } from './Picture';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FrameLines } from './Section';
-import { cn } from './ui/cn';
 
 interface Props {
-  title: string; lead: string; eyebrow?: string;
-  /** Photo for the right column. Omit it (and `aside`) for a single-column hero. */
-  image?: string; alt?: string;
-  /** Non-photo content for the right column, used in place of `image`. */
-  aside?: ReactNode;
+  title: string; lead: string; image: string; alt: string; eyebrow?: string;
   trail?: { label: string; href?: string }[];
   primary?: { label: string; to: string }; secondary?: { label: string; to: string };
   position?: string;
 }
-/**
- * Interior page hero: copy on --ink beside a photograph or an `aside`. No scrim or gradient;
- * the right column sits in its own hairline frame. With neither, the copy stands alone.
- */
-export function Hero({ title, lead, image, alt = '', aside, eyebrow, trail, primary, secondary, position }: Props) {
-  const split = Boolean(image || aside);
+/** Interior page hero: copy on --ink beside a photograph. No scrim or gradient; the photo sits in its own column. */
+export function Hero({ title, lead, image, alt, eyebrow, trail, primary, secondary, position }: Props) {
   return (
     <section className="surface-ink relative overflow-hidden">
       <FrameLines />
-      <div className={cn('container-site below-nav relative grid items-stretch gap-12 pb-16 md:pb-24 lg:gap-16', split && 'lg:grid-cols-[1.1fr_1fr]')}>
+      <div className="container-site below-nav relative grid items-stretch gap-12 pb-16 md:pb-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="flex flex-col justify-center">
           {trail && <Breadcrumbs trail={trail} />}
           {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
@@ -37,12 +27,9 @@ export function Hero({ title, lead, image, alt = '', aside, eyebrow, trail, prim
             </div>
           )}
         </div>
-        {image && (
-          <div className="relative min-h-[16rem] border border-hairline lg:min-h-[28rem]">
-            <Picture id={image} alt={alt} priority position={position} sizes="(min-width:1024px) 45vw, 100vw" className="absolute inset-0 h-full w-full" />
-          </div>
-        )}
-        {!image && aside && <div className="flex flex-col justify-center">{aside}</div>}
+        <div className="relative min-h-[16rem] border border-hairline lg:min-h-[28rem]">
+          <Picture id={image} alt={alt} priority position={position} sizes="(min-width:1024px) 45vw, 100vw" className="absolute inset-0 h-full w-full" />
+        </div>
       </div>
     </section>
   );
