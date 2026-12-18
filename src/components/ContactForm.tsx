@@ -1,10 +1,10 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/utils/content';
+import { sendForm, WEB3FORMS_KEY } from '@/utils/forms';
 import { Field as FieldShell } from './ui/Field';
 import { Button } from './ui/Button';
 
-const ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim();
 const TYPES = ['New project or consultation', 'Support on an existing system', 'Maintenance or service contract', 'Careers', 'Something else'];
 type Values = { name: string; company: string; email: string; phone: string; country: string; type: string; message: string };
 const empty: Values = { name: '', company: '', email: '', phone: '', country: '', type: '', message: '' };
@@ -42,15 +42,13 @@ export function ContactForm() {
       return;
     }
     if (honey.current?.value) { setStatus('success'); return; } // bots: silently drop
-    if (!ENDPOINT) { setStatus('unconfigured'); return; }
+    if (!WEB3FORMS_KEY) { setStatus('unconfigured'); return; }
     setStatus('sending');
     try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...v, source: 'website-contact', elapsedMs: Date.now() - started.current }),
-        signal: AbortSignal.timeout(15000),
+      await sendForm(`Website enquiry: ${v.type} from ${v.company.trim()}`, {
+        name: v.name, company: v.company, email: v.email, phone: v.phone, country: v.country,
+        enquiry_type: v.type, message: v.message, source: 'Contact page', time_on_form: `${Math.round((Date.now() - started.current) / 1000)}s`,
       });
-      if (!res.ok) throw new Error(String(res.status));
       setStatus('success'); setV(empty);
     } catch { setStatus('error'); }
   }

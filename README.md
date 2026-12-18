@@ -20,7 +20,7 @@ npm run preview
 The workflow `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
 1. Repo **Settings > Pages > Build and deployment > Source: GitHub Actions** (one-time).
 2. Push to `main`; watch **Actions**. The site appears at `https://cmatonsi7.github.io/Solomon_Rad/`.
-3. Optional form endpoint: **Settings > Secrets and variables > Actions > Variables**, add `VITE_FORM_ENDPOINT`.
+3. Forms send through Web3Forms. The access key is in `src/utils/forms.ts`; no repository variable is needed.
 
 How it works: the build uses `VITE_BASE=/Solomon_Rad/` (set in the workflow) so assets and routes live under that sub-path; the router reads the base automatically. Unknown/deep URLs are served `404.html` (a copy of `index.html`), which is the standard single-page-app workaround on Pages. For a custom domain at the root, leave `VITE_BASE` unset (or `/`) and set `VITE_SITE_URL` to the domain.
 
@@ -31,7 +31,7 @@ Limitations on GitHub Pages: deep links return HTTP 404 behind the scenes (the p
 |---|---|
 | `VITE_BASE` | Sub-path for GitHub Pages project sites (`/Solomon_Rad/`); omit for root hosting |
 | `VITE_SITE_URL` | Public URL incl. sub-path, no trailing slash |
-| `VITE_FORM_ENDPOINT` | HTTPS endpoint that accepts the enquiry as JSON (your backend, Formspree, Basin…). **Unset = the form validates, then honestly reports it is not connected and offers the email address. It never fakes success.** |
+| `VITE_WEB3FORMS_KEY` | Optional override for the Web3Forms access key in `src/utils/forms.ts`. The forms report success only when Web3Forms confirms delivery; on failure they offer the email address. |
 | `VITE_SHOW_PLACEHOLDERS` | `false` hides the amber placeholder blocks |
 
 Never put API keys in `VITE_*` variables (they are public). Use a form service with a public form ID, or your own server-side endpoint. The form sends a hidden honeypot and an elapsed-time field; the receiving endpoint should reject honeypot hits, apply rate limiting, and ideally add CAPTCHA (e.g. Turnstile).

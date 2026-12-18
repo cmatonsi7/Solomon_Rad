@@ -1,10 +1,10 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/utils/content';
+import { sendForm, WEB3FORMS_KEY } from '@/utils/forms';
 import { Field } from './ui/Field';
 import { Button } from './ui/Button';
 
-const ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim();
 export const GENERAL = 'General application';
 type Values = { name: string; email: string; phone: string; country: string; role: string; link: string; message: string };
 const empty = (role: string): Values => ({ name: '', email: '', phone: '', country: '', role, link: '', message: '' });
@@ -41,11 +41,13 @@ export function CareersForm({ role, onRole, roleOptions }: { role: string; onRol
     setErrors(errs);
     if (Object.keys(errs).length) { setStatus('idle'); requestAnimationFrame(() => summary.current?.focus()); return; }
     if (honey.current?.value) { setStatus('success'); return; } // bots: silently drop
-    if (!ENDPOINT) { setStatus('unconfigured'); return; }
+    if (!WEB3FORMS_KEY) { setStatus('unconfigured'); return; }
     setStatus('sending');
     try {
-      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...val, source: 'website-careers', elapsedMs: Date.now() - started.current }), signal: AbortSignal.timeout(15000) });
-      if (!res.ok) throw new Error(String(res.status));
+      await sendForm(`Careers application: ${val.role} from ${val.name.trim()}`, {
+        name: val.name, email: val.email, phone: val.phone, country: val.country, role: val.role,
+        cv_or_profile_link: val.link, message: val.message, source: 'Careers page', time_on_form: `${Math.round((Date.now() - started.current) / 1000)}s`,
+      });
       setStatus('success'); setV(empty(GENERAL)); onRole(GENERAL);
     } catch { setStatus('error'); }
   }
