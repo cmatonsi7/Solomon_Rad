@@ -1,6 +1,6 @@
 # Solomon Radclyffe
 
-React + Vite + Tailwind + shadcn. Deploys to GitHub Pages at base `/Solomon_Rad/`.
+React + Vite + Tailwind + shadcn. Deploys to Afrihost (www.solrad-int.com, domain root) from `main` via `.github/workflows/deploy.yml`.
 
 ## Current work
 Reskinning to the "control room" direction. The spec is `docs/SOLOMON-RADCLYFFE-DESIGN.md`.

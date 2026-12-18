@@ -16,4 +16,4 @@ export const copy = (slug: string): PageCopy => {
 };
 export const SHOW_PLACEHOLDERS = import.meta.env.VITE_SHOW_PLACEHOLDERS !== 'false';
 export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://www.example.com';
-export const CONTACT_EMAIL = 'info@solomonradclyffe.com';
+export const CONTACT_EMAIL = 'info@solrad-int.com';
