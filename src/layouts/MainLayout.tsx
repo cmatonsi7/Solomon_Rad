@@ -9,9 +9,9 @@ export function MainLayout() {
   useReveal();
   return (
     <>
-      <a href="#main" className="sr-only z-[60] bg-white px-4 py-3 font-medium text-ink focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to main content</a>
+      <a href="#main" className="surface-paper sr-only z-[60] px-4 py-3 font-medium focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to main content</a>
       <Header />
-      <main id="main" tabIndex={-1} className="outline-none"><Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}><Outlet /></Suspense></main>
+      <main id="main" tabIndex={-1} className="outline-none"><Suspense fallback={<div className="surface-ink min-h-[80vh]" aria-busy="true" />}><Outlet /></Suspense></main>
       <Footer />
     </>
   );

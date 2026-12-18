@@ -1,15 +1,36 @@
 import type { ReactNode } from 'react';
-type Tone = 'white' | 'mist' | 'dark' | 'brand';
-const tones: Record<Tone, string> = { white: 'bg-white', mist: 'bg-mist', dark: 'bg-ink on-dark text-white/80', brand: 'bg-brand on-dark text-white' };
-export function Section({ tone = 'white', children, className = '', id, label }: { tone?: Tone; children: ReactNode; className?: string; id?: string; label?: string }) {
-  return <section id={id} aria-label={label} className={`${tones[tone]} section-y ${className}`}><div className="container-site">{children}</div></section>;
+import { cn } from './ui/cn';
+
+export type Surface = 'ink' | 'ink-raised' | 'ink-deep' | 'paper' | 'paper-tint' | 'signal';
+
+/** The schematic frame: 1px hairlines down both edges of the content column (hidden below 768px). */
+export function FrameLines() {
+  return <div aria-hidden="true" className="frame-lines" />;
 }
-export function SectionHeading({ eyebrow, title, lead, className = '', as: Tag = 'h2' }: { eyebrow?: string; title: string; lead?: string; className?: string; as?: 'h1' | 'h2' }) {
+
+/**
+ * A full-width band on one surface. The surface class re-scopes text, hairline and label colours,
+ * so everything inside adapts without light/dark props. Pass `bare` to lay out full-bleed content yourself.
+ */
+export function Section({ surface = 'paper', children, className, innerClassName, id, label, bare }: {
+  surface?: Surface; children: ReactNode; className?: string; innerClassName?: string; id?: string; label?: string; bare?: boolean;
+}) {
   return (
-    <div className={`reveal max-w-3xl ${className}`}>
-      {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-      <Tag className="text-h2 font-semibold">{title}</Tag>
-      {lead && <p className="mt-4 text-lg leading-relaxed text-steel [.on-dark_&]:text-white/70">{lead}</p>}
+    <section id={id} aria-label={label} className={cn(`surface-${surface} relative`, className)}>
+      <FrameLines />
+      {bare ? children : <div className={cn('container-site section-y relative', innerClassName)}>{children}</div>}
+    </section>
+  );
+}
+
+export function SectionHeading({ eyebrow, title, lead, className, as: Tag = 'h2', align = 'left' }: {
+  eyebrow?: string; title: string; lead?: string; className?: string; as?: 'h1' | 'h2'; align?: 'left' | 'center';
+}) {
+  return (
+    <div className={cn('reveal max-w-3xl', align === 'center' && 'mx-auto text-center', className)}>
+      {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
+      <Tag className="text-h2">{title}</Tag>
+      {lead && <p className="text-lead mt-6 text-fg-mute">{lead}</p>}
     </div>
   );
 }

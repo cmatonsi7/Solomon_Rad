@@ -33,7 +33,7 @@ export function CareersForm({ role, onRole, roleOptions }: { role: string; onRol
   const summary = useRef<HTMLDivElement>(null);
   const val = { ...v, role };
   const set = (k: keyof Values) => (e: { target: { value: string } }) => (k === 'role' ? onRole(e.target.value) : setV((p) => ({ ...p, [k]: e.target.value })));
-  const common = (k: keyof Values) => ({ id: `c-${k}`, 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `e-${k}` : undefined, value: val[k], onChange: set(k), className: `field ${errors[k] ? '!border-red-600' : ''}` });
+  const common = (k: keyof Values) => ({ id: `c-${k}`, 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `e-${k}` : undefined, value: val[k], onChange: set(k), className: 'field' });
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -52,10 +52,10 @@ export function CareersForm({ role, onRole, roleOptions }: { role: string; onRol
 
   if (status === 'success') {
     return (
-      <div role="status" className="rounded-xl border border-brand/30 bg-brand-tint p-8">
-        <CheckCircle2 className="text-brand" size={32} aria-hidden="true" />
-        <h3 className="mt-4 text-h3 font-semibold">Thank you. Your application has reached our team.</h3>
-        <p className="mt-2 text-steel">We will be in touch.</p>
+      <div role="status" className="card">
+        <CheckCircle2 className="text-accent" size={28} strokeWidth={1.5} aria-hidden="true" />
+        <h3 className="text-h3 mt-5">Thank you. Your application has reached our team.</h3>
+        <p className="mt-2 text-fg-mute">We will be in touch.</p>
       </div>
     );
   }
@@ -63,12 +63,12 @@ export function CareersForm({ role, onRole, roleOptions }: { role: string; onRol
   return (
     <form onSubmit={onSubmit} noValidate aria-label="Careers application form" className="space-y-5">
       {list.length > 0 && (
-        <div ref={summary} tabIndex={-1} role="alert" className="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+        <div ref={summary} tabIndex={-1} role="alert" className="border border-alert p-4 text-sm text-alert">
           <p className="font-semibold">Please fix {list.length === 1 ? 'this field' : `these ${list.length} fields`}:</p>
           <ul className="mt-1 list-disc pl-5">{list.map((m) => <li key={m}>{m}</li>)}</ul>
         </div>
       )}
-      <p className="text-sm text-steel">Fields marked <span className="text-red-700">*</span> are required.</p>
+      <p className="text-sm text-fg-mute">Fields marked <span className="text-alert">*</span> are required.</p>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="c-name" label="Full name" required error={errors.name}><input {...common('name')} type="text" autoComplete="name" required /></Field>
         <Field id="c-email" label="Email" required error={errors.email}><input {...common('email')} type="email" autoComplete="email" inputMode="email" required /></Field>
@@ -79,22 +79,22 @@ export function CareersForm({ role, onRole, roleOptions }: { role: string; onRol
         </Field>
         <Field id="c-link" label="Link to your CV or profile" hint="optional" error={errors.link}><input {...common('link')} type="url" inputMode="url" placeholder="https://" /></Field>
       </div>
-      <p className="-mt-2 text-sm text-steel">File uploads are not supported yet. Share a link (LinkedIn, Google Drive, a portfolio) or mention your CV in the message and we will ask for it.</p>
+      <p className="-mt-2 text-sm text-fg-mute">File uploads are not supported yet. Share a link (LinkedIn, Google Drive, a portfolio) or mention your CV in the message and we will ask for it.</p>
       <Field id="c-message" label="Tell us about yourself" required error={errors.message}><textarea {...common('message')} rows={6} required /></Field>
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Leave this field empty<input ref={honey} type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {(status === 'error' || status === 'unconfigured') && (
-        <div role="alert" className="flex gap-3 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-900">
-          <AlertTriangle size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
+        <div role="alert" className="flex gap-3 border border-alert p-4 text-sm text-alert">
+          <AlertTriangle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0" aria-hidden="true" />
           <p>{status === 'unconfigured'
             ? <>This form is not connected to a mail service yet, so your application has not been sent. Please email us directly at <a className="font-medium underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>
             : <>Something went wrong sending that. Please try again, or email <a className="font-medium underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}</p>
         </div>
       )}
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" size="lg" disabled={status === 'sending'} className="min-w-[10rem] disabled:opacity-70">
-          {status === 'sending' ? <><Loader2 className="animate-spin" size={18} aria-hidden="true" />Sending…</> : 'Send application'}
+        <Button type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? <><Loader2 className="animate-spin" size={18} strokeWidth={1.5} aria-hidden="true" />Sending…</> : 'Send application'}
         </Button>
-        <p className="text-sm text-steel">We use your details only to consider your application.</p>
+        <p className="text-sm text-fg-mute">We use your details only to consider your application.</p>
       </div>
     </form>
   );

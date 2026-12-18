@@ -1,17 +1,20 @@
 import { Button } from './ui/Button';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowLink } from './ui/ArrowLink';
 import { CONTACT_EMAIL } from '@/utils/content';
-export function CTASection({ title, text, primary = 'Speak to an Expert', to = '/contact', tone = 'brand' }: { title: string; text?: string; primary?: string; to?: string; tone?: 'brand' | 'dark' }) {
+
+/** Final call to action: the one full --signal surface on a page, with a white hairline frame inset 24px. */
+export function CTASection({ title, text, primary = 'Speak to an Expert', to = '/contact' }: { title: string; text?: string; primary?: string; to?: string }) {
   return (
-    <section className={`on-dark ${tone === 'brand' ? 'bg-brand' : 'bg-ink-900'} py-16 text-white sm:py-20`} aria-label="Contact call to action">
-      <div className="container-site grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+    <section className="surface-signal relative" aria-label="Contact call to action">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-6 border border-hairline" />
+      <div className="container-site section-y relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="reveal">
-          <h2 className="text-h2 font-semibold">{title}</h2>
-          {text && <p className="mt-4 max-w-2xl text-lg text-white">{text}</p>}
+          <h2 className="text-h2">{title}</h2>
+          {text && <p className="text-lead mt-6 max-w-2xl">{text}</p>}
         </div>
-        <div className="reveal flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-start">
-          <Button to={to} size="lg" variant={tone === 'brand' ? 'light' : 'primary'}>{primary}<ArrowRight size={18} aria-hidden="true" /></Button>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-2 py-2 text-white underline-offset-4 hover:underline"><Mail size={18} aria-hidden="true" />{CONTACT_EMAIL}</a>
+        <div className="reveal flex flex-col items-start gap-6">
+          <Button to={to} variant="inverse">{primary}</Button>
+          <ArrowLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</ArrowLink>
         </div>
       </div>
     </section>

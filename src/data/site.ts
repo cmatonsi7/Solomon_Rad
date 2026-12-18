@@ -26,17 +26,18 @@ export const industries: Industry[] = indMeta.map(([id, icon], i) => ({ id, icon
 
 export const navigation = [
   { label: 'Solutions', href: '/solutions', children: solutions.map((s) => ({ label: s.name, href: `/solutions/${s.slug}` })) },
-  { label: 'Who We Are', href: '/who-we-are', children: [
+  { label: 'Industries', href: '/industries' },
+  { label: 'Services', href: '/services' },
+  { label: 'Technology', href: '/technology-partners' },
+  { label: 'Company', href: '/who-we-are', children: [
     { label: 'Company Story', href: '/who-we-are/company-story' },
     { label: 'Vision', href: '/who-we-are/vision' },
     { label: 'Leadership & Board', href: '/who-we-are/leadership-board' },
     { label: 'Why Solomon Radclyffe', href: '/who-we-are/why-solomon-radclyffe' },
+    { label: 'Clients & Projects', href: '/clients-projects' },
+    { label: 'Where We Operate', href: '/where-we-operate' },
+    { label: 'Careers', href: '/careers' },
   ] },
-  { label: 'Services', href: '/services' },
-  { label: 'Industries', href: '/industries' },
-  { label: 'Clients & Projects', href: '/clients-projects' },
-  { label: 'Technology Partners', href: '/technology-partners' },
-  { label: 'Careers', href: '/careers' },
 ] as const;
 
 export const footerExplore = [
@@ -50,6 +51,17 @@ export const stats = [
   { value: '2007', label: 'Founded in the UAE as RGS Global Security', verified: true },
   { value: '2', label: 'Our offices: UAE and Zimbabwe', verified: true },
   { value: '50+', label: 'Years of combined experience on our board', verified: true },
+];
+export interface StatBlockData { label: string; value: string; caption: string }
+/** Homepage stat blocks. The "1" and "3" figures are read from the reliability copy and await client sign-off. */
+export const companyStats: StatBlockData[] = [
+  { label: 'Founded', value: '2007', caption: 'Founded in the UAE' },
+  { label: 'Offices', value: '2', caption: 'Offices, UAE and Zimbabwe' },
+];
+export const reliabilityStats: StatBlockData[] = [
+  { label: 'Defects liability', value: '1', caption: 'Year defects liability period' },
+  { label: 'Board', value: '50+', caption: 'Years of combined board experience' },
+  { label: 'Maintenance', value: '3', caption: 'Maintenance contract tiers' },
 ];
 export const clientNames = ['Dubai Airports', 'Etihad Airways', 'Microsoft', 'Cisco', 'Goldman Sachs', 'Morgan Stanley', 'Halliburton', 'NYU', 'Atlantis', 'Cameron', 'Group Five'];
 export const partnerCategories = copy('technology-partners').sections[0].items;

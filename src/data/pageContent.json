@@ -300,7 +300,25 @@
     "id": "9f97cb65-7884-4938-9426-60eb30725d8b",
     "alt": "Two operators work at computer consoles in a dark control room facing a large wall of blurred display screens."
    }
-  ]
+  ],
+  "badge": "Operating since 2007 · UAE · Zimbabwe",
+  "regions": "Middle East · Africa · Eastern Europe",
+  "heroCards": [
+   {
+    "h": "Single accountable integrator",
+    "p": "One accountable partner from risk assessment to lifecycle support."
+   },
+   {
+    "h": "Contracted SLAs and lifecycle support",
+    "p": "Preventive and corrective maintenance under contracted SLAs, so the system still performs in year five."
+   },
+   {
+    "h": "Eight disciplines, one platform",
+    "p": "Surveillance, access, detection and control brought into one management platform."
+   }
+  ],
+  "trustLabel": "Selected clients",
+  "trustLine": "Aviation, banking, energy, education and technology."
  },
  "industries": {
   "title": "Industries We Serve | Solomon Radclyffe",

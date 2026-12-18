@@ -11,29 +11,38 @@ function fit(l: Logo, area: number, maxW: number, maxH: number): CSSProperties {
   return { width: Math.round(w), height: Math.round(h) };
 }
 
-/** Static logo grid in even tiles. */
-export function LogoGrid({ logos, className }: { logos: Logo[]; className?: string }) {
+type Treatment = 'mono' | 'vendor';
+const treat: Record<Treatment, string> = { mono: 'logo-mono', vendor: 'logo-vendor' };
+
+/** Static logo grid in a ruled table of hairline cells. */
+export function LogoGrid({ logos, className, treatment = 'vendor' }: { logos: Logo[]; className?: string; treatment?: Treatment }) {
   return (
-    <ul className={cn('grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5', className)}>
+    <ul className={cn('ruled grid-cols-2 sm:grid-cols-3 lg:grid-cols-5', className)}>
       {logos.map((l) => (
-        <li key={l.name} className="flex h-28 items-center justify-center rounded-xl border border-line bg-white p-5 transition duration-200 hover:border-brand/40 hover:shadow-[0_10px_24px_-14px_rgba(11,107,227,.35)]">
-          <img src={l.src} alt={l.name} width={l.w} height={l.h} loading="lazy" decoding="async" style={fit(l, 9000, 150, 64)} className="max-w-full object-contain" />
+        <li key={l.name} className="card flex h-28 items-center justify-center !p-5">
+          <img src={l.src} alt={l.name} width={l.w} height={l.h} loading="lazy" decoding="async" style={fit(l, 9000, 150, 64)} className={cn('max-w-full object-contain', treat[treatment])} />
         </li>
       ))}
     </ul>
   );
 }
 
-/** Slow scrolling logo row, muted. Pauses on hover; with reduced motion it becomes a static wrapped list. */
-export function LogoMarquee({ logos, label, className }: { logos: Logo[]; label: string; className?: string }) {
+/**
+ * Infinite marquee: the track is rendered twice and translates -50% for a seamless loop.
+ * The duplicate is aria-hidden so screen readers hear each logo once. Pauses on hover;
+ * with reduced motion it becomes a static wrapped grid.
+ */
+export function LogoMarquee({ logos, label, className, treatment = 'vendor', reverse, slow, height = 44 }: {
+  logos: Logo[]; label: string; className?: string; treatment?: Treatment; reverse?: boolean; slow?: boolean; height?: number;
+}) {
   const item = (l: Logo, dup = false) => (
-    <li key={(dup ? 'd-' : '') + l.name} {...(dup ? { 'aria-hidden': true, className: 'marquee-dup px-8' } : { className: 'px-8' })}>
-      <img src={l.src} alt={dup ? '' : l.name} width={l.w} height={l.h} loading="lazy" decoding="async" style={fit(l, 5500, 130, 44)} className="object-contain opacity-60 grayscale" />
+    <li key={(dup ? 'd-' : '') + l.name} {...(dup ? { 'aria-hidden': true, className: 'marquee-dup px-8 md:px-10' } : { className: 'px-8 md:px-10' })}>
+      <img src={l.src} alt={dup ? '' : l.name} width={l.w} height={l.h} loading="lazy" decoding="async" style={fit(l, height * height * 3.2, height * 4.5, height)} className={cn('object-contain', treat[treatment])} />
     </li>
   );
   return (
-    <div role="group" aria-label={label} className={cn('marquee relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]', className)}>
-      <ul className="marquee-track flex w-max items-center">{logos.map((l) => item(l))}{logos.map((l) => item(l, true))}</ul>
+    <div role="group" aria-label={label} className={cn('marquee relative', reverse && 'marquee-reverse', slow && 'marquee-slow', className)}>
+      <ul className="marquee-track">{logos.map((l) => item(l))}{logos.map((l) => item(l, true))}</ul>
     </div>
   );
 }
