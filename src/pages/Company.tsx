@@ -137,7 +137,7 @@ export function Why() {
   ];
   return (
     <>
-      <Hero title="Why Solomon Radclyffe" lead="Self-financed, vendor-independent and accountable across the full lifecycle: the case for appointing us as your systems integrator." position="center 30%" image={IMG.fieldTeam} alt="Two Solomon Radclyffe engineers in branded hard hats and high-visibility vests hold a rugged tablet beside network racks in a server room." trail={trail('Why Solomon Radclyffe')} primary={{ label: 'Request a Consultation', to: '/contact' }} />
+      <Hero title="Why Solomon Radclyffe" lead="Self-financed, vendor-independent and accountable across the full lifecycle: the case for appointing us as your systems integrator." position="center 12%" image={IMG.fieldTeam} alt="Two Solomon Radclyffe engineers in branded hard hats and high-visibility vests hold a rugged tablet beside network racks in a server room." trail={trail('Why Solomon Radclyffe')} primary={{ label: 'Request a Consultation', to: '/contact' }} />
       <Section surface="ink-raised">
         <Ruled className="md:grid-cols-2">{reasons.map(([h, p], n) => <article key={h} className="card reveal"><CardIndex n={n + 1} /><h2 className="text-h3 mt-6">{h}</h2><p className="mt-3 leading-relaxed text-fg-mute">{p}</p></article>)}</Ruled>
       </Section>
