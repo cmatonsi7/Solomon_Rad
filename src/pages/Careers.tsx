@@ -50,7 +50,7 @@ export default function Careers() {
             <p className="text-micro mt-8 flex items-center gap-3 text-fg-mute"><span className="status-dot" aria-hidden="true" />Offices in the UAE and Zimbabwe</p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <Picture id={IMG.meeting} alt="Three professionals discuss documents and a laptop around a table in a bright glass-walled office." priority sizes="(min-width:1024px) 40vw, 100vw" className="col-span-2 aspect-[16/9] w-full" />
+            <Picture id={IMG.serverTechs} alt="Technicians lean over an open rack-mounted server, working on its internals in an equipment room." priority sizes="(min-width:1024px) 40vw, 100vw" className="col-span-2 aspect-[16/9] w-full" />
             <Picture id={IMG.fieldTeam} position="center 25%" alt="Two Solomon Radclyffe engineers in branded hard hats and high-visibility vests hold a rugged tablet beside network racks in a server room." sizes="(min-width:1024px) 20vw, 50vw" className="aspect-[4/3] w-full" />
             <Picture id={IMG.camera} alt="A Solomon Radclyffe technician in a hard hat and high-visibility vest services a dome security camera on a glass office facade from a ladder." sizes="(min-width:1024px) 20vw, 50vw" className="aspect-[4/3] w-full" />
           </div>

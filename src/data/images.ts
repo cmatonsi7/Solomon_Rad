@@ -33,7 +33,6 @@ export const IMG = {
   perimeter: '7d41e0b8', // row 13: substation behind a security fence
   skyline: 'ea3200da',
   meeting: '49fc00ca',
-  boardroom: '8d44d557',
   serverRoom: 'd4aba242',
   cabinet: '4f12248e',
   fieldTeam: 'f65d1848',
@@ -56,4 +55,6 @@ export const IMG = {
   xrayScreening: 'a4c3e8f7',
   terminal: 'c0f5d2a8',
   videoConference: 'e7b2a5d4',
+  boardroom: '1fa8c6d2',
+  serverTechs: 'd47b02e9',
 } as const;
