@@ -17,15 +17,16 @@ npm run preview
 `dist/` is a static single-page app. Any static host works if unknown paths rewrite to `/index.html`: `public/_redirects` (Netlify/Cloudflare Pages) and `vercel.json` (Vercel) are included. Set `VITE_SITE_URL` to the live domain **before** building (canonical URLs, Open Graph, sitemap).
 
 ## Afrihost (live site: https://www.solrad-int.com)
-The workflow `.github/workflows/deploy.yml` builds the site and uploads `dist/` to `public_html/` over FTPS on every push to `main`. It can also be run by hand from **Actions > Deploy to Afrihost > Run workflow**.
+Hosting is cPanel on server `bontemps.aserv.co.za` (154.0.169.121). Deploys go GitHub → `deploy` branch → cPanel:
 
-One-time setup, in the GitHub repo under **Settings > Secrets and variables > Actions**:
-1. **Secrets:** add `FTP_SERVER` (e.g. `ftp.solrad-int.com`), `FTP_USERNAME` and `FTP_PASSWORD` from the Afrihost hosting account.
-2. **Variables (optional):** `FTP_SERVER_DIR` if the FTP user's home is not the folder above `public_html/` (for an FTP user that lands directly in `public_html`, set it to `./`).
+1. Every push to `main` runs `.github/workflows/deploy.yml`. It builds the site for www.solrad-int.com and commits the built files, plus `deploy/.cpanel.yml`, to the `deploy` branch.
+2. In cPanel, **Git Version Control** has a clone of this repo with the `deploy` branch checked out. **Manage > Pull or Deploy > Update from Remote**, then **Deploy HEAD Commit**, copies the site into `public_html`.
 
-`public/.htaccess` is copied to the site root. It rewrites unknown paths to `index.html` so deep links work, compresses text files and caches the hashed files in `/assets/` for a year. Its HTTPS and www redirects are commented out: uncomment them once the SSL certificate is active.
+One-time cPanel setup: **Git Version Control > Create**, Clone URL `https://github.com/cmatonsi7/Solomon_Rad.git`, Repository Path `repositories/solrad-site`, then in **Manage** set the checked-out branch to `deploy`.
 
-The upload keeps a `.ftp-deploy-sync-state.json` file on the server and only sends changed files; do not delete it. Forms send through Web3Forms (key in `src/utils/forms.ts`), so no server code is needed.
+`deploy/.cpanel.yml` replaces `public_html/assets/` with the new build and copies the other files over; anything else in `public_html` (e.g. `.well-known`) is left alone. Never edit the `deploy` branch by hand.
+
+`public/.htaccess` is copied to the site root. It rewrites unknown paths to `index.html` so deep links work, compresses text files and caches the hashed files in `/assets/` for a year. Its HTTPS and www redirects are commented out: uncomment them once the domain points at the server and SSL is active. Forms send through Web3Forms (key in `src/utils/forms.ts`), so no server code is needed.
 
 ## Environment variables (`.env`)
 | Variable | Purpose |

@@ -1,0 +1,13 @@
+---
+# cPanel Git Version Control deployment for www.solrad-int.com.
+# The workflow copies this file to the root of the `deploy` branch, next to the built site.
+# In cPanel: Git Version Control > Manage > Pull or Deploy > Update from Remote, then Deploy HEAD Commit.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html
+    # Hashed build files first, replacing the previous set so old files don't pile up.
+    - /bin/mkdir -p $DEPLOYPATH/assets
+    - /bin/rsync -a --delete assets/ $DEPLOYPATH/assets/
+    # Then everything else (index.html, .htaccess, icons, sitemap). Other files in
+    # public_html, such as .well-known for SSL, are left alone.
+    - /bin/rsync -a --exclude=.git --exclude=.cpanel.yml --exclude=.nojekyll --exclude=assets ./ $DEPLOYPATH/

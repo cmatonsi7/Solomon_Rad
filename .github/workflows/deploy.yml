@@ -1,25 +1,20 @@
-name: Deploy to Afrihost
-# Builds the site and uploads dist/ to Afrihost over FTPS on every push to main.
-# Needs three repository secrets (Settings > Secrets and variables > Actions > Secrets):
-#   FTP_SERVER    e.g. ftp.solrad-int.com
-#   FTP_USERNAME  the hosting FTP user
-#   FTP_PASSWORD  its password
-# Optional repository variable FTP_SERVER_DIR overrides the target folder (default public_html/).
+name: Build for Afrihost
+# On every push to main: build the site for www.solrad-int.com and commit the result,
+# plus deploy/.cpanel.yml, to the `deploy` branch. cPanel Git Version Control on the
+# Afrihost server pulls that branch and copies it into public_html.
+# (Afrihost's FTP does not accept GitHub's overseas IPs, so the server pulls instead.)
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: afrihost
+  group: deploy-branch
   cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: afrihost
-      url: https://www.solrad-int.com
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,11 +26,11 @@ jobs:
         env:
           VITE_BASE: /
           VITE_SITE_URL: https://www.solrad-int.com
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - run: cp deploy/.cpanel.yml dist/.cpanel.yml
+      - uses: peaceiris/actions-gh-pages@v4
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./dist
+          enable_jekyll: true
+          commit_message: "Build ${{ github.sha }}"
