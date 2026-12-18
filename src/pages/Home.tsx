@@ -1,140 +1,156 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { Hero } from '@/components/Hero';
+import { HomeHero } from '@/components/HomeHero';
 import { Section, SectionHeading } from '@/components/Section';
-import { SolutionCard, Check } from '@/components/Cards';
+import { SolutionCard, Ruled, Check, CheckList } from '@/components/Cards';
 import { Picture } from '@/components/Picture';
-import { Icon } from '@/components/Icon';
-import { cardClass } from '@/components/ui/Card';
-import { IconChip } from '@/components/ui/IconChip';
-import { LogoGrid, LogoMarquee } from '@/components/LogoWall';
-import { clientsLogos, partnersLogos } from '@/data/logos';
+import { LogoMarquee } from '@/components/LogoWall';
 import { CTASection } from '@/components/CTASection';
+import { Button, StatBlock, Accordion, CardIndex, CardArrow, cardClass } from '@/components/ui';
+import { clientsLogos, partnersLogos } from '@/data/logos';
 import { usePageMeta, useJsonLd } from '@/hooks/usePageMeta';
 import { copy, SITE_URL, CONTACT_EMAIL } from '@/utils/content';
-import { solutions, industries, stats } from '@/data/site';
+import { solutions, industries, companyStats, reliabilityStats } from '@/data/site';
 import { IMG } from '@/data/images';
 
 const c = copy('index');
-const [adv, , ind, svc, rel, trusted, tech, team, routes] = c.sections;
+const [adv, sol, ind, svc, rel, , tech, team, routes] = c.sections;
+const half = Math.ceil(partnersLogos.length / 2);
+const routeLinks = [['/contact', 'Speak to an Expert'], ['/contact', 'Request support'], ['/careers', 'Join our team']] as const;
+const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Solomon Radclyffe Intelligent Solutions', url: SITE_URL, email: CONTACT_EMAIL, areaServed: ['Middle East', 'Africa', 'Eastern Europe'] };
+
 export default function Home() {
   usePageMeta(c.title, c.description, '/');
-  useJsonLd('ld-org', { '@context': 'https://schema.org', '@type': 'Organization', name: 'Solomon Radclyffe Intelligent Solutions', url: SITE_URL, email: CONTACT_EMAIL, areaServed: ['Middle East', 'Africa', 'Eastern Europe'] });
+  useJsonLd('ld-org', orgLd);
   return (
     <>
-      <Hero variant="full" display title={c.h1} lead={c.lead} image={IMG.homeHero} alt={c.heroImages![0].alt} position="70% center"
-        primary={{ label: 'Explore Solutions', to: '/solutions' }} secondary={{ label: 'Speak to an Expert', to: '/contact' }} />
+      {/* 1. Hero */}
+      <HomeHero title={c.h1} lead={c.lead} image={IMG.homeHero} alt={c.heroImages![0].alt} badge={c.badge!} regions={c.regions!} cards={c.heroCards!} scrollTo="#clients" />
 
-      {/* Positioning: asymmetric split with image */}
-      <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      {/* 2. Trust band */}
+      <Section surface="ink-deep" id="clients" label="Selected clients" innerClassName="!py-16 md:!py-20">
+        <p className="text-micro reveal text-center text-label">{c.trustLabel}</p>
+        <LogoMarquee logos={clientsLogos} label="Selected clients" treatment="mono" height={32} className="mt-10" />
+        <p className="reveal mt-10 text-center text-fg-mute">{c.trustLine}</p>
+      </Section>
+
+      {/* 3. Who we are */}
+      <Section surface="paper">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="reveal relative">
+            <Picture id={IMG.fieldTeam} position="center 30%" alt="Two Solomon Radclyffe engineers in branded hard hats and high-visibility vests hold a rugged tablet beside network racks in a server room." className="aspect-[4/5] w-full sm:aspect-[4/3] lg:aspect-[4/5]" />
+            <div className="tone-dark absolute inset-x-0 bottom-0 grid grid-cols-2 gap-6 bg-ink-veil p-6 sm:inset-x-auto sm:left-0 sm:w-[26rem] sm:p-8">
+              {companyStats.map((s) => <StatBlock key={s.label} {...s} />)}
+            </div>
+          </div>
           <div>
             <SectionHeading eyebrow="Who we are" title={adv.h2} lead={adv.intro} />
-            <ul className="mt-8 space-y-6">
-              {adv.items.map((i) => (
-                <li key={i.h} className="reveal grid grid-cols-[7rem_1fr] gap-4 border-t border-line pt-5"><h3 className="font-semibold text-brand">{i.h}</h3><p className="text-steel">{i.p}</p></li>
+            <ol className="rows mt-12">
+              {adv.items.map((i, n) => (
+                <li key={i.h} className="reveal grid grid-cols-[3rem_1fr] gap-4 py-6 md:grid-cols-[4rem_7rem_1fr]">
+                  <CardIndex n={n + 1} className="pt-1" />
+                  <h3 className="text-h3">{i.h}</h3>
+                  <p className="col-start-2 text-fg-mute md:col-start-3">{i.p}</p>
+                </li>
               ))}
-            </ul>
-          </div>
-          <div className="reveal relative"><Picture id={IMG.fieldTeam} alt="Two maintenance workers in navy uniforms examine a tablet inside an unfinished building." className="aspect-[4/3] w-full" />
-            <div className="absolute -bottom-5 left-5 hidden bg-brand px-5 py-4 text-white sm:block"><p className="text-3xl font-semibold">2007</p><p className="text-sm text-white">Founded in the UAE</p></div>
+            </ol>
+            <Button to="/who-we-are" className="mt-10">Who we are</Button>
           </div>
         </div>
       </Section>
 
-      {/* Solutions grid on dark */}
-      <Section tone="dark">
-        <SectionHeading eyebrow="Solutions" title={c.sections[1].h2} lead={c.sections[1].intro} />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {solutions.map((s, i) => <SolutionCard key={s.slug} s={s} index={i} dark />)}
-        </div>
-      </Section>
-
-      {/* Stats band */}
-      <section aria-label="Company facts" className="border-b border-line bg-mist">
-        <dl className="container-site grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {stats.filter((s) => s.verified).map((s) => (
-            <div key={s.label} className="reveal px-0 py-8 sm:px-8 first:sm:pl-0"><dt className="order-2 mt-1 text-sm text-steel">{s.label}</dt><dd className="text-4xl font-semibold text-ink">{s.value}</dd></div>
-          ))}
-        </dl>
-      </section>
-
-      {/* Industries: sticky heading + ruled list */}
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading eyebrow="Industries" title={ind.h2} lead={ind.intro} />
-            <Link to="/industries" className="link-arrow mt-6">All industries <ArrowRight size={16} aria-hidden="true" /></Link>
+      {/* 4. Solutions: the centrepiece */}
+      <Section surface="ink">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
+          <SectionHeading eyebrow="Solutions" title={sol.h2} />
+          <div className="reveal">
+            <p className="text-lead text-fg-mute">{sol.intro}</p>
+            <Button to="/solutions" variant="ghost" className="mt-8">All solutions</Button>
           </div>
-          <ul className="divide-y divide-line border-y border-line">
-            {industries.map((x) => (
-              <li key={x.id} className="reveal flex gap-5 py-5"><Icon name={x.icon} size={28} className="mt-0.5 shrink-0 text-brand" /><div><h3 className="font-semibold">{x.name}</h3><p className="mt-1 text-steel">{x.text}</p></div></li>
-            ))}
-          </ul>
+        </div>
+        <Ruled className="mt-16 sm:grid-cols-2 lg:grid-cols-4">
+          {solutions.map((s, i) => <SolutionCard key={s.slug} s={s} index={i} />)}
+        </Ruled>
+      </Section>
+
+      {/* 5. Industries */}
+      <Section surface="paper-tint">
+        <SectionHeading eyebrow="Industries" title={ind.h2} lead={ind.intro} />
+        <Accordion className="mt-14" defaultOpen={[0]} items={industries.map((x) => ({ title: x.name, body: <p>{x.text}</p> }))} />
+        <div className="mt-10 flex justify-end"><Button to="/industries" variant="ghost">All industries</Button></div>
+      </Section>
+
+      {/* 6. Services: photo split */}
+      <Section surface="ink" bare>
+        <div className="grid lg:grid-cols-2">
+          <div className="relative min-h-[22rem] lg:min-h-full">
+            <Picture id={IMG.camera} alt={rel.images![0].alt} position="50% center" className="absolute inset-0 h-full w-full" />
+          </div>
+          <div className="section-y px-5 md:px-12 lg:pl-16 lg:pr-[calc(max(24px,(100vw_-_1328px)/2)_+_24px)]">
+            <SectionHeading eyebrow="Services" title={svc.h2} lead={svc.intro} />
+            <ol className="rows mt-12">
+              {svc.items.map((i, n) => (
+                <li key={i.h} className="reveal grid grid-cols-[3rem_1fr] gap-4 py-6">
+                  <CardIndex n={n + 1} className="pt-1" />
+                  <div><h3 className="text-h3">{i.h}</h3><p className="mt-2 text-fg-mute">{i.p}</p></div>
+                </li>
+              ))}
+            </ol>
+            <Button to="/services" className="mt-10">Our delivery process</Button>
+          </div>
         </div>
       </Section>
 
-      {/* Services: numbered three-column */}
-      <Section tone="mist">
-        <SectionHeading eyebrow="Services" title={svc.h2} lead={svc.intro} />
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {svc.items.map((i, n) => (
-            <article key={i.h} className="reveal border-t-2 border-ink pt-5"><h3 className="mt-2 text-h3 font-semibold">{i.h}</h3><p className="mt-3 text-steel">{i.p}</p></article>
-          ))}
-        </div>
-        <Link to="/services" className="link-arrow mt-10">Our delivery process <ArrowRight size={16} aria-hidden="true" /></Link>
-      </Section>
-
-      {/* Reliability: image + copy */}
-      <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <Picture id={IMG.camera} alt={rel.images![0].alt} className="reveal aspect-[4/3] w-full lg:order-2" />
-          <div><SectionHeading eyebrow="Reliability" title={rel.h2} lead={rel.intro} />
-            <Link to="/services" className="btn btn-outline mt-8">Maintenance &amp; support</Link></div>
+      {/* 7. Reliability */}
+      <Section surface="ink-raised">
+        <SectionHeading align="center" eyebrow="Reliability" title={rel.h2} lead={rel.intro} />
+        <div className="mx-auto mt-16 grid max-w-5xl gap-10 sm:grid-cols-3">
+          {reliabilityStats.map((s) => <StatBlock key={s.label} {...s} className="reveal" />)}
         </div>
       </Section>
 
-      {/* Credibility */}
-      <Section tone="mist">
-        <SectionHeading eyebrow="Credibility" title={trusted.h2} lead={trusted.intro} />
-        <LogoGrid logos={clientsLogos} className="mt-10" />
-      </Section>
-
-      {/* Technology */}
-      <Section>
-        <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_1fr]">
-          <div><SectionHeading eyebrow="Technology" title={tech.h2} lead={tech.intro} />
-            <Link to="/technology-partners" className="link-arrow mt-6">Technology approach <ArrowRight size={16} aria-hidden="true" /></Link></div>
-          <p className="reveal text-steel lg:pt-10">Equipment from established manufacturers, specified to suit your site and integrated into one platform.</p>
+      {/* 8. Technology */}
+      <Section surface="paper">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
+          <SectionHeading eyebrow="Technology" title={tech.h2} />
+          <div className="reveal">
+            <p className="text-lead text-fg-mute">{tech.intro}</p>
+            <Button to="/technology-partners" variant="ghost" className="mt-8">Technology approach</Button>
+          </div>
         </div>
-        <LogoMarquee logos={partnersLogos} label="Technology manufacturers we work with" className="mt-14" />
+        <div className="mt-16 space-y-10">
+          <LogoMarquee logos={partnersLogos.slice(0, half)} label="Technology manufacturers we work with" slow />
+          <LogoMarquee logos={partnersLogos.slice(half)} label="Technology manufacturers we work with, continued" slow reverse />
+        </div>
       </Section>
 
-      {/* Engineering */}
-      <Section tone="dark">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <Picture id={IMG.serverRoom} alt="Two IT technicians inspect a tablet beside network server racks in a cable-filled server room." className="reveal aspect-[4/5] max-h-[34rem] w-full" />
+      {/* 9. Engineering */}
+      <Section surface="ink">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
             <SectionHeading eyebrow="Engineering" title={team.h2} />
-            <ul className="mt-8 space-y-4 text-lg text-white">{team.bullets.map((b) => <Check key={b}>{b}</Check>)}</ul>
+            <CheckList className="mt-10 text-lg text-fg">{team.bullets.map((b) => <Check key={b}>{b}</Check>)}</CheckList>
           </div>
+          <Picture id={IMG.serverRoom} alt="Two Solomon Radclyffe engineers in hard hats and safety glasses review a rugged tablet beside network server racks." className="reveal aspect-[4/5] max-h-[36rem] w-full" />
         </div>
       </Section>
 
-      {/* Routes CTA */}
-      <Section>
+      {/* 10. Routes */}
+      <Section surface="ink-deep">
         <SectionHeading title={routes.h2} lead={routes.intro} />
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
           {routes.items.map((i, n) => (
-            <Link key={i.h} to={['/contact', '/contact', '/careers'][n]} className={`reveal group flex flex-col p-7 ${cardClass({ interactive: true })}`}>
-              <IconChip name={['Handshake', 'Wrench', 'Users'][n]} />
-              <h3 className="mt-5 text-h3 font-semibold">{i.h}</h3><p className="mt-3 flex-1 text-steel">{i.p}</p>
-              <span className="link-arrow mt-6">{['Speak to an Expert', 'Request support', 'Join our team'][n]}<ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></span>
+            <Link key={i.h} to={routeLinks[n][0]} className={cardClass({ interactive: true, className: 'reveal flex flex-col' })}>
+              <CardIndex n={n + 1} />
+              <h3 className="text-h3 mt-8">{i.h}</h3>
+              <p className="mt-3 flex-1 text-fg-mute">{i.p}</p>
+              <span className="mt-8"><CardArrow>{routeLinks[n][1]}</CardArrow></span>
             </Link>
           ))}
         </div>
       </Section>
-      <CTASection title="Request a consultation" text="Tell us the site, the risk and the timeline. You will speak to the team that would deliver the work." primary="Request a Consultation" tone="dark" />
+
+      {/* 11. Final CTA */}
+      <CTASection title="Request a consultation" text="Tell us the site, the risk and the timeline. You will speak to the team that would deliver the work." primary="Request a Consultation" />
     </>
   );
 }

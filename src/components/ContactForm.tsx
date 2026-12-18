@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/utils/content';
 import { Field as FieldShell } from './ui/Field';
+import { Button } from './ui/Button';
 
 const ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim();
 const TYPES = ['New project or consultation', 'Support on an existing system', 'Maintenance or service contract', 'Careers', 'Something else'];
@@ -56,25 +57,25 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div role="status" className="border border-brand/30 bg-brand-tint p-8">
-        <CheckCircle2 className="text-brand" size={32} aria-hidden="true" />
-        <h3 className="mt-4 text-h3 font-semibold">Thank you. Your enquiry has reached our team.</h3>
-        <p className="mt-2 text-steel">We will be in touch shortly.</p>
+      <div role="status" className="card">
+        <CheckCircle2 className="text-accent" size={28} strokeWidth={1.5} aria-hidden="true" />
+        <h3 className="text-h3 mt-5">Thank you. Your enquiry has reached our team.</h3>
+        <p className="mt-2 text-fg-mute">We will be in touch shortly.</p>
       </div>
     );
   }
   const err = (k: keyof Values) => errors[k];
-  const common = (k: keyof Values) => ({ id: `f-${k}`, 'aria-invalid': !!err(k), 'aria-describedby': err(k) ? `e-${k}` : undefined, value: v[k], onChange: set(k), className: `field ${err(k) ? '!border-red-600' : ''}` });
+  const common = (k: keyof Values) => ({ id: `f-${k}`, 'aria-invalid': !!err(k), 'aria-describedby': err(k) ? `e-${k}` : undefined, value: v[k], onChange: set(k), className: 'field' });
   const errList = Object.values(errors);
   return (
     <form onSubmit={onSubmit} noValidate aria-label="Contact form" className="space-y-5">
       {errList.length > 0 && (
-        <div ref={summary} tabIndex={-1} role="alert" className="border border-red-300 bg-red-50 p-4 text-sm text-red-900">
+        <div ref={summary} tabIndex={-1} role="alert" className="border border-alert p-4 text-sm text-alert">
           <p className="font-semibold">Please fix {errList.length === 1 ? 'this field' : `these ${errList.length} fields`}:</p>
           <ul className="mt-1 list-disc pl-5">{errList.map((m) => <li key={m}>{m}</li>)}</ul>
         </div>
       )}
-      <p className="text-sm text-steel">Fields marked <span className="text-red-700">*</span> are required.</p>
+      <p className="text-sm text-fg-mute">Fields marked <span className="text-alert">*</span> are required.</p>
       <div className="grid gap-5 sm:grid-cols-2">
         <FieldShell id="f-name" error={err('name')} label="Full name" required><input {...common('name')} type="text" autoComplete="name" required /></FieldShell>
         <FieldShell id="f-company" error={err('company')} label="Company" required><input {...common('company')} type="text" autoComplete="organization" required /></FieldShell>
@@ -88,18 +89,18 @@ export function ContactForm() {
       <FieldShell id="f-message" error={err('message')} label="Tell us about the site or project" required><textarea {...common('message')} rows={6} required /></FieldShell>
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Leave this field empty<input ref={honey} type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {(status === 'error' || status === 'unconfigured') && (
-        <div role="alert" className="flex gap-3 border border-red-300 bg-red-50 p-4 text-sm text-red-900">
-          <AlertTriangle size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
+        <div role="alert" className="flex gap-3 border border-alert p-4 text-sm text-alert">
+          <AlertTriangle size={20} strokeWidth={1.5} className="mt-0.5 shrink-0" aria-hidden="true" />
           <p>{status === 'unconfigured'
             ? <>This form is not connected to a mail service yet, so your message has not been sent. Please email us directly at <a className="font-medium underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>
             : <>Something went wrong sending that. Please try again, or email <a className="font-medium underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will pick it up from there.</>}</p>
         </div>
       )}
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={status === 'sending'} className="btn btn-primary min-w-[10rem] disabled:opacity-70">
-          {status === 'sending' ? <><Loader2 className="animate-spin" size={18} aria-hidden="true" />Sending…</> : 'Send enquiry'}
-        </button>
-        <p className="text-sm text-steel">We use your details only to respond to this enquiry.</p>
+        <Button type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? <><Loader2 className="animate-spin" size={18} strokeWidth={1.5} aria-hidden="true" />Sending…</> : 'Send enquiry'}
+        </Button>
+        <p className="text-sm text-fg-mute">We use your details only to respond to this enquiry.</p>
       </div>
     </form>
   );

@@ -1,33 +1,37 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, UserRound } from 'lucide-react';
 import { Hero } from '@/components/Hero';
 import { Section, SectionHeading } from '@/components/Section';
-import { Steps, Check } from '@/components/Cards';
+import { Steps, Check, CheckList, Ruled } from '@/components/Cards';
 import { Picture } from '@/components/Picture';
-import { Placeholder } from '@/components/Placeholder';
 import { CTASection } from '@/components/CTASection';
+import { ArrowLink, CardIndex, StatBlock } from '@/components/ui';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { copy } from '@/utils/content';
-import { stats } from '@/data/site';
+import { stats, founders, foundersTogether } from '@/data/site';
 import { IMG } from '@/data/images';
+import { companyHistory, visionStatement, whyFacts } from '@/data/drafts';
 
 const trail = (l: string) => [{ label: 'Who We Are', href: '/who-we-are' }, { label: l }];
+const statLabels = ['Founded', 'Offices', 'Board'];
+
 export function WhoWeAre() {
   const c = copy('who-we-are'); usePageMeta(c.title, c.description, '/who-we-are');
   const [, story, team, cta] = c.sections;
   return (
     <>
-      <Hero title={c.h1} lead={c.lead} image={c.heroImages![0].id} alt={c.heroImages![0].alt} trail={[{ label: 'Who We Are' }]} primary={{ label: 'Speak to an Expert', to: '/contact' }} />
-      <section aria-label="Company facts" className="border-b border-line bg-mist"><dl className="container-site grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {stats.filter((s) => s.verified).map((s) => <div key={s.label} className="px-0 py-8 sm:px-8 first:sm:pl-0"><dd className="text-4xl font-semibold">{s.value}</dd><dt className="mt-1 text-sm text-steel">{s.label}</dt></div>)}</dl></section>
-      <Section>
+      <Hero title={c.h1} lead={c.lead} image={c.heroImages![0].id} alt={c.heroImages![0].alt} position="center 30%" trail={[{ label: 'Who We Are' }]} primary={{ label: 'Speak to an Expert', to: '/contact' }} />
+      <Section surface="ink-raised" label="Company facts" innerClassName="!py-16 md:!py-24">
+        <div className="grid gap-10 sm:grid-cols-3">
+          {stats.filter((s) => s.verified).map((s, i) => <StatBlock key={s.label} label={statLabels[i] ?? ''} value={s.value} caption={s.label} className="reveal" />)}
+        </div>
+      </Section>
+      <Section surface="paper">
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div><SectionHeading eyebrow="Our story" title={story.h2} lead={story.intro} />
-            <div className="mt-8 flex flex-wrap gap-3"><Link to="/who-we-are/company-story" className="link-arrow">Company story <ArrowRight size={16} aria-hidden="true" /></Link><Link to="/who-we-are/why-solomon-radclyffe" className="link-arrow ml-4">Why Solomon Radclyffe <ArrowRight size={16} aria-hidden="true" /></Link></div></div>
+            <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4"><ArrowLink to="/who-we-are/company-story">Company story</ArrowLink><ArrowLink to="/who-we-are/why-solomon-radclyffe">Why Solomon Radclyffe</ArrowLink></div></div>
           <Picture id={IMG.serverRoom} alt={story.images![0].alt} className="reveal aspect-[4/5] max-h-[32rem] w-full" />
         </div>
       </Section>
-      <Section tone="mist"><SectionHeading eyebrow="Delivery" title={team.h2} lead={team.intro} /><div className="mt-10"><Steps steps={team.items} /></div></Section>
+      <Section surface="paper-tint"><SectionHeading eyebrow="Delivery" title={team.h2} lead={team.intro} /><div className="mt-14"><Steps steps={team.items} /></div></Section>
       <CTASection title={cta.h2} text={cta.intro} />
     </>
   );
@@ -39,14 +43,26 @@ export function CompanyStory() {
   return (
     <>
       <Hero title="Company story" lead="From RGS Global Security in 2007 to a multi-continent security integrator with offices in the UAE and Zimbabwe." image={IMG.skyline} alt="Nighttime skyline beside a waterfront, with illuminated towers and curving highways filled with light trails." trail={trail('Company Story')} />
-      <Section>
-        <ol className="mx-auto max-w-3xl border-l-2 border-brand pl-8">
+      <Section surface="paper">
+        <ol className="rows mx-auto max-w-3xl">
           {[['2007', 'Founded in the UAE as RGS Global Security.'], ['2010', 'Expansion into Africa as RGS Africa.'], ['Today', w[1].intro.split('. ').slice(-1)[0]]].map(([y, t]) => (
-            <li key={y} className="reveal relative pb-10 last:pb-0"><span className="absolute -left-[2.6rem] top-1 h-3 w-3 bg-brand" aria-hidden="true" /><p className="text-sm font-semibold text-brand">{y}</p><p className="mt-1 text-xl text-ink">{t}</p></li>
+            <li key={y} className="reveal grid gap-3 py-8 sm:grid-cols-[8rem_1fr]"><p className="eyebrow">{y}</p><p className="text-h3 text-fg-strong">{t}</p></li>
           ))}
         </ol>
       </Section>
-      <Section tone="mist"><div className="grid gap-8 lg:grid-cols-2"><Placeholder title="fuller company history" /><Placeholder title="milestones and project history" /></div></Section>
+      <Section surface="paper-tint">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+          <div className="reveal">
+            <p className="eyebrow mb-6">Our history</p>
+            <h2 className="text-h2">{companyHistory.heading}</h2>
+            <div className="text-lead mt-8 space-y-6 text-fg-mute">{companyHistory.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
+          </div>
+          <div>
+            <p className="eyebrow mb-6">{companyHistory.constantsHeading}</p>
+            <ol className="rows">{companyHistory.constants.map((x, n) => <li key={x.h} className="reveal grid grid-cols-[3rem_1fr] gap-2 py-6"><CardIndex n={n + 1} className="pt-1" /><div><h3 className="text-h3">{x.h}</h3><p className="mt-2 text-fg-mute">{x.p}</p></div></li>)}</ol>
+          </div>
+        </div>
+      </Section>
       <CTASection title="Tell us what you are protecting" text="A single conversation is usually enough to tell you whether we are the right integrator for the site." />
     </>
   );
@@ -58,8 +74,17 @@ export function Vision() {
   return (
     <>
       <Hero title="Our vision" lead="The thinking behind intelligent integration: one coordinated security picture instead of disconnected systems." image={IMG.consoles} alt="Security operations room with consoles facing a large video wall." trail={trail('Vision')} />
-      <Section><div className="mx-auto max-w-3xl"><SectionHeading eyebrow="Integration" title={talk.h2} lead={talk.intro} /><ul className="mt-8 space-y-4 text-lg">{talk.bullets.map((b) => <Check key={b}>{b}</Check>)}</ul></div></Section>
-      <Section tone="mist"><div className="mx-auto max-w-3xl"><Placeholder title="formal vision and mission statement" /></div></Section>
+      <Section surface="paper"><div className="mx-auto max-w-3xl"><SectionHeading eyebrow="Integration" title={talk.h2} lead={talk.intro} /><CheckList className="mt-10 text-lg">{talk.bullets.map((b) => <Check key={b}>{b}</Check>)}</CheckList></div></Section>
+      <Section surface="ink-raised">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+          <div className="reveal"><p className="eyebrow mb-6">Our vision</p><p className="text-h2">{visionStatement.vision}</p><p className="text-lead mt-8 text-fg-mute">{visionStatement.aspiration}</p></div>
+          <div className="reveal lg:pt-14"><p className="eyebrow mb-6">Our mission</p><p className="text-lead text-fg">{visionStatement.mission}</p></div>
+        </div>
+        <Ruled as="ul" className="mt-16 sm:grid-cols-2 lg:grid-cols-4">{visionStatement.values.map((v, n) => <li key={v} className="card reveal"><CardIndex n={n + 1} /><h3 className="text-h3 mt-6">{v}</h3></li>)}</Ruled>
+      </Section>
+      <Section surface="paper-tint">
+        <div className="reveal mx-auto max-w-3xl"><p className="eyebrow mb-6">Our commitment</p><p className="text-lead text-fg-strong">{visionStatement.commitment}</p></div>
+      </Section>
       <CTASection title="Discuss Your Requirements" text="Bring a drawing, an address or a system you have inherited." />
     </>
   );
@@ -70,17 +95,31 @@ export function Leadership() {
   return (
     <>
       <Hero title="Leadership & board" lead="A privately held group with a global board of 50+ years' combined experience." image={IMG.meeting} alt="Three professionals discuss documents and a laptop around a table in a bright glass-walled office." trail={trail('Leadership & Board')} />
-      <Section>
-        <SectionHeading eyebrow="Board and leadership" title="The people accountable for delivery" />
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[1, 2, 3, 4].map((n) => (
-            <li key={n} className="border border-line bg-white">
-              <div className="flex aspect-[4/5] items-center justify-center bg-mist text-steel-light"><UserRound size={64} strokeWidth={1} aria-hidden="true" /><span className="sr-only">Photo to be supplied</span></div>
-              <div className="p-5"><p className="font-semibold text-steel">Name to be supplied</p><p className="text-sm text-steel-light">Title to be supplied</p><p className="mt-3 text-sm text-steel-light">Verified biography to be supplied.</p></div>
-            </li>
-          ))}
-        </ul>
-        <Placeholder title="leadership and board profiles" className="mt-8" />
+      <Section surface="paper">
+        <SectionHeading eyebrow="Our founders" title="The people accountable for delivery" lead="Solomon Radclyffe is led by its founders, who pair disciplined programme delivery and operational leadership with entrepreneurial experience in security and technology integration." />
+      </Section>
+      {founders.map((f, n) => (
+        <Section key={f.name} surface={n % 2 ? 'paper' : 'paper-tint'} label={f.name}>
+          <article className="grid gap-12 lg:grid-cols-[22rem_1fr] lg:gap-16">
+            <div className="reveal"><Picture id={f.image} alt={f.alt} position="center 20%" sizes="(min-width:1024px) 22rem, 100vw" className="aspect-[4/5] w-full max-w-md border border-hairline" /></div>
+            <div>
+              <p className="eyebrow mb-6">{f.title}</p>
+              <h2 className="text-h2">{f.name}</h2>
+              <p className="mt-4 text-fg-mute">{f.role}</p>
+              <dl className="mt-10 grid gap-6 sm:grid-cols-3">
+                {f.credentials.map((x) => <div key={x.value} className="flex flex-col border-t border-hairline pt-4"><dt className="text-micro order-last mt-2 text-label">{x.label}</dt><dd className="text-h3 text-fg-strong">{x.value}</dd></div>)}
+              </dl>
+              <div className="mt-10 max-w-3xl space-y-5 leading-relaxed text-fg-mute">
+                {f.bio.map((p, i) => <p key={i} className={i === 0 ? 'text-fg-strong' : undefined}>{p}</p>)}
+              </div>
+              {f.quote && <figure className="mt-12 border-l border-hairline-active pl-6"><figcaption className="text-micro text-label">{f.quoteLabel}</figcaption><blockquote className="text-h3 mt-3 text-fg-strong">{f.quote}</blockquote></figure>}
+              {f.expertise.length > 0 && <><p className="text-micro mt-12 text-label">Areas of expertise</p><Ruled as="ul" className="mt-4 sm:grid-cols-2 xl:grid-cols-4">{f.expertise.map((x, i) => <li key={x.h} className="card"><CardIndex n={i + 1} /><h3 className="mt-4 font-medium text-fg-strong">{x.h}</h3><p className="mt-2 text-sm text-fg-mute">{x.p}</p></li>)}</Ruled></>}
+            </div>
+          </article>
+        </Section>
+      ))}
+      <Section surface="ink-raised" innerClassName="!py-20 md:!py-28">
+        <div className="reveal mx-auto max-w-4xl"><p className="eyebrow mb-6">Together</p><p className="text-h2">{foundersTogether}</p></div>
       </Section>
       <CTASection title="Speak to an Expert" text="You will hear back from the team that would deliver the work." />
     </>
@@ -98,9 +137,14 @@ export function Why() {
   ];
   return (
     <>
-      <Hero title="Why Solomon Radclyffe" lead="Self-financed, vendor-independent and accountable across the full lifecycle: the case for appointing us as your systems integrator." image={IMG.fieldTeam} alt="Two maintenance workers in navy uniforms examine a tablet inside an unfinished building." trail={trail('Why Solomon Radclyffe')} primary={{ label: 'Request a Consultation', to: '/contact' }} />
-      <Section><div className="grid gap-4 md:grid-cols-2">{reasons.map(([h, p], n) => <article key={h} className="reveal rounded-xl border border-line bg-white p-8"><h2 className="mt-3 text-h3 font-semibold">{h}</h2><p className="mt-3 leading-relaxed text-steel">{p}</p></article>)}</div></Section>
-      <Section tone="mist"><Placeholder title="differentiators requiring evidence" /></Section>
+      <Hero title="Why Solomon Radclyffe" lead="Self-financed, vendor-independent and accountable across the full lifecycle: the case for appointing us as your systems integrator." position="center 30%" image={IMG.fieldTeam} alt="Two Solomon Radclyffe engineers in branded hard hats and high-visibility vests hold a rugged tablet beside network racks in a server room." trail={trail('Why Solomon Radclyffe')} primary={{ label: 'Request a Consultation', to: '/contact' }} />
+      <Section surface="ink-raised">
+        <Ruled className="md:grid-cols-2">{reasons.map(([h, p], n) => <article key={h} className="card reveal"><CardIndex n={n + 1} /><h2 className="text-h3 mt-6">{h}</h2><p className="mt-3 leading-relaxed text-fg-mute">{p}</p></article>)}</Ruled>
+      </Section>
+      <Section surface="paper-tint">
+        <SectionHeading eyebrow="The evidence" title="The facts behind it" />
+        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">{whyFacts.map((f) => <StatBlock key={f.label} {...f} className="reveal" />)}</div>
+      </Section>
       <CTASection title="Tell us what you are protecting" />
     </>
   );

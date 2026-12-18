@@ -1,5 +1,9 @@
 import { useEffect } from 'react';
-/** Adds .in to .reveal elements as they scroll into view. Also picks up elements added later (lazy pages mount after the layout). */
+/**
+ * Adds .in to .reveal elements once 15% of them is visible (fires once). The animation itself,
+ * including the 80ms sibling stagger, lives in index.css. Also picks up elements added later
+ * (lazy pages mount after the layout).
+ */
 export function useReveal() {
   useEffect(() => {
     document.documentElement.classList.add('js');
@@ -12,7 +16,7 @@ export function useReveal() {
     if (!('IntersectionObserver' in window)) { scan(null); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    }, { threshold: 0.15 });
     scan(io);
     const mo = new MutationObserver(() => scan(io));
     mo.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true });

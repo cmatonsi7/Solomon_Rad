@@ -5,6 +5,8 @@ export interface Sec { h2: string; intro: string; items: Item[]; bullets: string
 export interface PageCopy {
   title: string; description: string; h1: string; lead: string; sections: Sec[];
   heroImages?: { id: string; alt: string }[];
+  /** Homepage-only strings added for the control-room design. */
+  badge?: string; regions?: string; heroCards?: Item[]; trustLabel?: string; trustLine?: string;
 }
 const all = raw as unknown as Record<string, PageCopy>;
 export const copy = (slug: string): PageCopy => {

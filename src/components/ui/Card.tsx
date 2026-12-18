@@ -1,17 +1,19 @@
 import type { ReactNode } from 'react';
 import { cn } from './cn';
 
-export type CardTone = 'light' | 'dark';
-/** Class string so Link/anchor cards can share the exact same surface. */
-export function cardClass({ tone = 'light', interactive = false, className }: { tone?: CardTone; interactive?: boolean; className?: string } = {}) {
-  return cn(
-    'rounded-xl border',
-    tone === 'light' ? 'border-line bg-white shadow-[0_1px_2px_rgba(3,8,16,.04)]' : 'border-white/10 bg-white/[0.03]',
-    interactive && 'transition duration-200 motion-safe:hover:-translate-y-0.5',
-    interactive && (tone === 'light' ? 'hover:border-brand/40 hover:shadow-[0_14px_30px_-14px_rgba(11,107,227,.3)]' : 'hover:border-brand-light/50 hover:bg-white/[0.06]'),
-    className,
+/** A card is its 1px hairline plus its contents: no fill, no radius, no shadow. Interactive cards brighten the hairline on hover. */
+export function cardClass({ interactive = false, className }: { interactive?: boolean; className?: string } = {}) {
+  return cn('card', interactive && 'card-link group', className);
+}
+export function Card({ interactive, index, as: Tag = 'div', className, children }: { interactive?: boolean; index?: number; as?: 'div' | 'article' | 'li'; className?: string; children: ReactNode }) {
+  return (
+    <Tag className={cardClass({ interactive, className })}>
+      {index !== undefined && <CardIndex n={index} className="absolute right-6 top-6" />}
+      {children}
+    </Tag>
   );
 }
-export function Card({ tone, interactive, as: Tag = 'div', className, children }: { tone?: CardTone; interactive?: boolean; as?: 'div' | 'article' | 'li'; className?: string; children: ReactNode }) {
-  return <Tag className={cardClass({ tone, interactive, className })}>{children}</Tag>;
+/** Mono index, 01–99. */
+export function CardIndex({ n, className }: { n: number; className?: string }) {
+  return <span aria-hidden="true" className={cn('card-index', className)}>{String(n).padStart(2, '0')}</span>;
 }

@@ -243,7 +243,7 @@
     "images": [
      {
       "id": "c4045ade-1acd-4cbb-aa8c-74990a22c3e0",
-      "alt": "Technician in dark workwear repairs a dome security camera beside a commercial building using a ladder."
+      "alt": "A Solomon Radclyffe technician in a hard hat and high-visibility vest services a dome security camera on a glass office facade from a ladder."
      }
     ]
    },
@@ -271,7 +271,7 @@
     "images": [
      {
       "id": "d4aba242-2645-4ad4-93fb-0cebe6b3004a",
-      "alt": "Two IT technicians inspect a blurred tablet beside network server racks in a cable-filled server room."
+      "alt": "Two Solomon Radclyffe engineers in hard hats and safety glasses review a rugged tablet beside network server racks."
      }
     ]
    },
@@ -300,7 +300,25 @@
     "id": "9f97cb65-7884-4938-9426-60eb30725d8b",
     "alt": "Two operators work at computer consoles in a dark control room facing a large wall of blurred display screens."
    }
-  ]
+  ],
+  "badge": "Operating since 2007 · UAE · Zimbabwe",
+  "regions": "Middle East · Africa · Eastern Europe",
+  "heroCards": [
+   {
+    "h": "Single accountable integrator",
+    "p": "One accountable partner from risk assessment to lifecycle support."
+   },
+   {
+    "h": "Contracted SLAs and lifecycle support",
+    "p": "Preventive and corrective maintenance under contracted SLAs, so the system still performs in year five."
+   },
+   {
+    "h": "Eight disciplines, one platform",
+    "p": "Surveillance, access, detection and control brought into one management platform."
+   }
+  ],
+  "trustLabel": "Selected clients",
+  "trustLine": "Aviation, banking, energy, education and technology."
  },
  "industries": {
   "title": "Industries We Serve | Solomon Radclyffe",
@@ -364,8 +382,8 @@
   ],
   "heroImages": [
    {
-    "id": "091c32b7-ca09-47ad-a706-5e8121bbf24f",
-    "alt": "Travelers with rolling luggage walk through a modern airport terminal beside security checkpoints and colorful overhead displays."
+    "id": "c0f5d2a8",
+    "alt": "A busy airport departures hall seen from above, with travellers, check-in desks and queue lanes."
    }
   ]
  },
@@ -605,8 +623,8 @@
   ],
   "heroImages": [
    {
-    "id": "d7b70510-feca-4b6b-a66f-e75505baa290",
-    "alt": "Businessman using an electronic kiosk beside glass turnstiles in a modern city office lobby."
+    "id": "b5e07d3a",
+    "alt": "A row of stainless steel speed-gate turnstiles with glass flaps, red indicators showing entry denied."
    }
   ]
  },
@@ -644,8 +662,8 @@
   ],
   "heroImages": [
    {
-    "id": "6fb751f9-d757-4cd2-b283-7d6f9dcf0b54",
-    "alt": "Gray Audi driving beneath an overhead vehicle-monitoring camera in a modern office campus."
+    "id": "f2a6c901",
+    "alt": "Automatic vehicle barriers at a car park entrance and exit, with a ticket and payment terminal and a camera on a pole watching the lanes."
    }
   ]
  },
@@ -683,8 +701,8 @@
   ],
   "heroImages": [
    {
-    "id": "8d44d557-6f0b-4bd1-8b80-b9385a316c1b",
-    "alt": "Executive conference room with a long wood table, black chairs, city-view windows, and a wall-mounted display."
+    "id": "e7b2a5d4",
+    "alt": "A team around a long boardroom table on a video call with a remote colleague shown on a wall-mounted display."
    }
   ]
  },
@@ -722,8 +740,8 @@
   ],
   "heroImages": [
    {
-    "id": "d655fdf6-f84f-470a-a872-560277843662",
-    "alt": "Dark blue control room with mirrored workstations, monitors, chairs, and a large blurred wall display."
+    "id": "c7d2e541",
+    "alt": "Operators at rows of workstations face a wide video wall showing a live 3D view of a facility and its dashboards, in a modern control room."
    }
   ]
  },
@@ -761,8 +779,8 @@
   ],
   "heroImages": [
    {
-    "id": "aab2466b-fb04-4f40-8033-4918cc61963c",
-    "alt": "Fenced industrial facility with storage tanks, pipes, security lights, and a gravel road at dusk."
+    "id": "d81c6e2b",
+    "alt": "A security camera watches a chain-link perimeter fence topped with coils of razor wire."
    }
   ]
  },
@@ -800,8 +818,8 @@
   ],
   "heroImages": [
    {
-    "id": "b430952e-1569-4427-8d27-c8cfd123d6b2",
-    "alt": "Symmetrical blue-lit data center aisle with server racks, cable trays, and glowing indicator lights."
+    "id": "a9f4c270",
+    "alt": "Blue-lit blade servers with green status lights in a data centre rack."
    }
   ]
  },
@@ -839,8 +857,8 @@
   ],
   "heroImages": [
    {
-    "id": "d3df1f0b-0088-4d6e-8834-48060d5d6d7c",
-    "alt": "Airport security checkpoint with conveyor scanners, trays, queue barriers, travelers, and large terminal windows."
+    "id": "a4c3e8f7",
+    "alt": "Passengers place bags on the conveyor of an X-ray baggage scanner at a security checkpoint, watched by a screening officer."
    }
   ]
  },
@@ -878,8 +896,8 @@
   ],
   "heroImages": [
    {
-    "id": "fbe125c3-2357-48f8-b31b-4782693fa660",
-    "alt": "Dark control room with a headset-wearing operator monitoring a large blurred video wall and desk screens."
+    "id": "e3b81f06",
+    "alt": "Close-up of a white dome IP security camera mounted on a wall."
    }
   ]
  },
@@ -1045,7 +1063,7 @@
     "images": [
      {
       "id": "d4aba242-2645-4ad4-93fb-0cebe6b3004a",
-      "alt": "Two IT technicians inspect a blurred tablet beside network server racks in a cable-filled server room."
+      "alt": "Two Solomon Radclyffe engineers in hard hats and safety glasses review a rugged tablet beside network server racks."
      }
     ]
    },
@@ -1082,7 +1100,7 @@
   "heroImages": [
    {
     "id": "f65d1848-9b24-46c2-90c6-04563faffbf7",
-    "alt": "Two maintenance workers in navy uniforms examine a tablet inside an unfinished building."
+    "alt": "Two Solomon Radclyffe engineers in branded hard hats and high-visibility vests hold a rugged tablet beside network racks in a server room."
    }
   ]
  },
