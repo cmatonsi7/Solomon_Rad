@@ -1,3 +1,4 @@
+import type { CaseStudy } from '@/components/CaseStudyCard';
 import { copy } from '@/utils/content';
 import { IMG } from './images';
 
@@ -125,4 +126,33 @@ export const routes = [
   '/', '/solutions', ...solutions.map((s) => `/solutions/${s.slug}`), '/who-we-are', '/who-we-are/company-story',
   '/who-we-are/vision', '/who-we-are/leadership-board', '/who-we-are/why-solomon-radclyffe', '/services', '/industries',
   '/clients-projects', '/technology-partners', '/where-we-operate', '/careers', '/contact', '/privacy-policy', '/terms-of-use',
+];
+
+/**
+ * Projects cleared for publication by the client (2026-12-18). Only these four may be named;
+ * other clients in the corporate profile have asked not to have their projects publicised.
+ */
+export const caseStudies: CaseStudy[] = [
+  {
+    title: 'Instatol',
+    sector: 'Security systems',
+    scope: ['Access control', 'CCTV', 'Electric fencing', 'Gating'],
+  },
+  {
+    title: 'Borrowdale Brooke',
+    sector: 'Smart access',
+    scope: ['Automated smart ingress and egress solutions'],
+  },
+  {
+    title: 'Halliburton',
+    sector: 'Security systems',
+    location: 'Angola, Mozambique and Algeria',
+    scope: ['Access control', 'CCTV integration'],
+  },
+  {
+    title: 'Travelport offices',
+    sector: 'Systems integration',
+    location: 'Nairobi and Johannesburg',
+    scope: ['Systems integration across both offices'],
+  },
 ];

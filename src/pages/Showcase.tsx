@@ -3,6 +3,7 @@ import { Section, SectionHeading } from '@/components/Section';
 import { Picture } from '@/components/Picture';
 import { LogoGrid } from '@/components/LogoWall';
 import { clientsLogos } from '@/data/logos';
+import { caseStudies } from '@/data/site';
 import { CaseStudyCard } from '@/components/CaseStudyCard';
 import { PartnerGrid } from '@/components/PartnerGrid';
 import { CTASection } from '@/components/CTASection';
@@ -38,7 +39,7 @@ export function Clients() {
       </Section>
       <Section surface="paper-tint">
         <SectionHeading eyebrow="Case studies" title="Selected projects" />
-        <div className="mt-12 grid gap-6 md:grid-cols-2"><CaseStudyCard /><CaseStudyCard /></div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">{caseStudies.map((s) => <CaseStudyCard key={s.title} study={s} />)}</div>
       </Section>
       <CTASection title={cta.h2} text={cta.intro} />
     </>
