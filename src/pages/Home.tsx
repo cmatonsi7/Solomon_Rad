@@ -130,7 +130,7 @@ export default function Home() {
             <SectionHeading eyebrow="Engineering" title={team.h2} />
             <CheckList className="mt-10 text-lg text-fg">{team.bullets.map((b) => <Check key={b}>{b}</Check>)}</CheckList>
           </div>
-          <Picture id={IMG.serverRoom} alt="Two Solomon Radclyffe engineers in hard hats and safety glasses review a rugged tablet beside network server racks." className="reveal aspect-[4/5] max-h-[36rem] w-full" />
+          <Picture id={IMG.serverRoom} position="center 18%" alt="Two Solomon Radclyffe engineers in hard hats and safety glasses review a rugged tablet beside network server racks." className="reveal aspect-[4/5] max-h-[36rem] w-full" />
         </div>
       </Section>
 

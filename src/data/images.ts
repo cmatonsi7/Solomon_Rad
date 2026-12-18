@@ -7,14 +7,14 @@ export const imageUrl = (id: string, size: ImgSize): string =>
 /** Intrinsic dimensions (w, h of the source files) to prevent layout shift. Anything not listed is 1376x768. */
 const dims: Record<string, [number, number]> = {
   '3e19e90a': [848, 1264], '4f12248e': [848, 1264], '49fc00ca': [1264, 848],
-  'f65d1848': [1027, 1531], 'd4aba242': [1027, 1531], 'c4045ade': [1679, 937],
+  'f65d1848': [1027, 1531], 'd4aba242': [1027, 1531], 'c4045ade': [2400, 1355],
   'a1f0c3d7': [1165, 1350], 'b7e2d915': [1254, 1254],
   // Stock photos (Pexels licence), large size exported at 2400px wide.
   'c7d2e541': [2400, 1350], 'e3b81f06': [2400, 1600], 'a9f4c270': [2400, 1602],
   'b5e07d3a': [2400, 1602], 'd81c6e2b': [2400, 1600], 'f2a6c901': [2400, 1600],
   'a4c3e8f7': [2400, 1600], 'c0f5d2a8': [2400, 1427], 'e7b2a5d4': [2400, 1600],
   // Final picks (docs/image-picks-final.md).
-  '5b8e2c41': [2400, 1600], 'c93a6f12': [2400, 1597], '7d41e0b8': [2400, 1800],
+  '5b8e2c41': [2400, 1355], 'c93a6f12': [2400, 1597], '7d41e0b8': [2400, 1800],
   'e2f87a35': [2400, 1911], '48b1d9c6': [2400, 3000], 'a06c3e9f': [2400, 1602],
   'f5d2b710': [2400, 1602], '3c7f95ad': [2400, 1350], 'b9e41a07': [2400, 1339],
   '1fa8c6d2': [2400, 1600], 'd47b02e9': [2400, 1349], '62c0f4b3': [2400, 1600],
