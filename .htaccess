@@ -1,5 +1,8 @@
 # Apache config for Afrihost. Copied to the site root by the build.
 
+# Serve the site's index.html for "/", ahead of the host's old index.php placeholder.
+DirectoryIndex index.html
+
 # Single-page app: serve index.html for any path that isn't a real file or folder,
 # so deep links like /solutions/access-control load directly.
 <IfModule mod_rewrite.c>
