@@ -7,7 +7,7 @@ export const imageUrl = (id: string, size: ImgSize): string =>
 /** Intrinsic dimensions (w, h of the source files) to prevent layout shift. Anything not listed is 1376x768. */
 const dims: Record<string, [number, number]> = {
   '3e19e90a': [848, 1264], '4f12248e': [848, 1264], '49fc00ca': [1264, 848],
-  'f65d1848': [1027, 1531], 'd4aba242': [1027, 1531], 'c4045ade': [2400, 1355],
+  'f65d1848': [1024, 1536], 'd4aba242': [1027, 1531], 'c4045ade': [2400, 1355],
   'a1f0c3d7': [1165, 1350], 'b7e2d915': [1254, 1254],
   // Stock photos (Pexels licence), large size exported at 2400px wide.
   'c7d2e541': [2352, 1760], 'e3b81f06': [2400, 1600], 'a9f4c270': [2400, 1602],
